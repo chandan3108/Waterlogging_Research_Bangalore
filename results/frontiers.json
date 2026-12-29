@@ -1,0 +1,859 @@
+{
+ "3": [
+  {
+   "stops": [
+    22202,
+    28104,
+    21232
+   ],
+   "names": [
+    "KR Pura Extension",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 33,
+   "days": 18,
+   "centres": 1,
+   "test": 0,
+   "worst": 27
+  },
+  {
+   "stops": [
+    22202,
+    38026,
+    21232
+   ],
+   "names": [
+    "KR Pura Extension",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 32,
+   "days": 18,
+   "centres": 2,
+   "test": 0,
+   "worst": 26
+  },
+  {
+   "stops": [
+    20673,
+    22202,
+    21232
+   ],
+   "names": [
+    "Binny MIll",
+    "KR Pura Extension",
+    "Town Hall"
+   ],
+   "reports": 28,
+   "days": 16,
+   "centres": 3,
+   "test": 0,
+   "worst": 22
+  },
+  {
+   "stops": [
+    22202,
+    20967,
+    21232
+   ],
+   "names": [
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "Town Hall"
+   ],
+   "reports": 27,
+   "days": 16,
+   "centres": 4,
+   "test": 0,
+   "worst": 21
+  },
+  {
+   "stops": [
+    20967,
+    38026,
+    21232
+   ],
+   "names": [
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 24,
+   "days": 11,
+   "centres": 5,
+   "test": 0,
+   "worst": 18
+  },
+  {
+   "stops": [
+    20673,
+    20967,
+    21232
+   ],
+   "names": [
+    "Binny MIll",
+    "Lalbagh Main Gate",
+    "Town Hall"
+   ],
+   "reports": 20,
+   "days": 9,
+   "centres": 6,
+   "test": 0,
+   "worst": 15
+  },
+  {
+   "stops": [
+    21911,
+    20967,
+    21232
+   ],
+   "names": [
+    "Doddy",
+    "Lalbagh Main Gate",
+    "Town Hall"
+   ],
+   "reports": 18,
+   "days": 9,
+   "centres": 7,
+   "test": 0,
+   "worst": 11
+  },
+  {
+   "stops": [
+    20673,
+    21911,
+    20967
+   ],
+   "names": [
+    "Binny MIll",
+    "Doddy",
+    "Lalbagh Main Gate"
+   ],
+   "reports": 12,
+   "days": 6,
+   "centres": 8,
+   "test": 0,
+   "worst": 7
+  },
+  {
+   "stops": [
+    21458,
+    21911,
+    20967
+   ],
+   "names": [
+    "Ashoka Pillar",
+    "Doddy",
+    "Lalbagh Main Gate"
+   ],
+   "reports": 9,
+   "days": 4,
+   "centres": 9,
+   "test": 0,
+   "worst": 3
+  }
+ ],
+ "5": [
+  {
+   "stops": [
+    23577,
+    22202,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "KR Pura Extension",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 49,
+   "days": 24,
+   "centres": 3,
+   "test": 0,
+   "worst": 43
+  },
+  {
+   "stops": [
+    20673,
+    22202,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Binny MIll",
+    "KR Pura Extension",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 47,
+   "days": 20,
+   "centres": 4,
+   "test": 0,
+   "worst": 39
+  },
+  {
+   "stops": [
+    22202,
+    20967,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 46,
+   "days": 20,
+   "centres": 5,
+   "test": 0,
+   "worst": 38
+  },
+  {
+   "stops": [
+    23577,
+    22202,
+    20967,
+    38026,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 43,
+   "days": 23,
+   "centres": 6,
+   "test": 0,
+   "worst": 36
+  },
+  {
+   "stops": [
+    20673,
+    22202,
+    20967,
+    38026,
+    21232
+   ],
+   "names": [
+    "Binny MIll",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 41,
+   "days": 18,
+   "centres": 7,
+   "test": 0,
+   "worst": 34
+  },
+  {
+   "stops": [
+    21911,
+    22202,
+    20967,
+    38026,
+    21232
+   ],
+   "names": [
+    "Doddy",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 39,
+   "days": 19,
+   "centres": 8,
+   "test": 0,
+   "worst": 30
+  },
+  {
+   "stops": [
+    20673,
+    21911,
+    22202,
+    20967,
+    21232
+   ],
+   "names": [
+    "Binny MIll",
+    "Doddy",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "Town Hall"
+   ],
+   "reports": 35,
+   "days": 17,
+   "centres": 9,
+   "test": 0,
+   "worst": 27
+  },
+  {
+   "stops": [
+    21458,
+    21911,
+    22202,
+    20967,
+    21232
+   ],
+   "names": [
+    "Ashoka Pillar",
+    "Doddy",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "Town Hall"
+   ],
+   "reports": 32,
+   "days": 18,
+   "centres": 10,
+   "test": 0,
+   "worst": 23
+  },
+  {
+   "stops": [
+    21458,
+    21911,
+    20967,
+    38026,
+    21232
+   ],
+   "names": [
+    "Ashoka Pillar",
+    "Doddy",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 29,
+   "days": 13,
+   "centres": 11,
+   "test": 0,
+   "worst": 20
+  },
+  {
+   "stops": [
+    21458,
+    20673,
+    21911,
+    20967,
+    21232
+   ],
+   "names": [
+    "Ashoka Pillar",
+    "Binny MIll",
+    "Doddy",
+    "Lalbagh Main Gate",
+    "Town Hall"
+   ],
+   "reports": 25,
+   "days": 11,
+   "centres": 12,
+   "test": 0,
+   "worst": 17
+  },
+  {
+   "stops": [
+    21458,
+    23426,
+    21911,
+    20967,
+    21232
+   ],
+   "names": [
+    "Ashoka Pillar",
+    "Central",
+    "Doddy",
+    "Lalbagh Main Gate",
+    "Town Hall"
+   ],
+   "reports": 22,
+   "days": 11,
+   "centres": 13,
+   "test": 0,
+   "worst": 14
+  },
+  {
+   "stops": [
+    21458,
+    20673,
+    23426,
+    21911,
+    20967
+   ],
+   "names": [
+    "Ashoka Pillar",
+    "Binny MIll",
+    "Central",
+    "Doddy",
+    "Lalbagh Main Gate"
+   ],
+   "reports": 16,
+   "days": 8,
+   "centres": 14,
+   "test": 0,
+   "worst": 10
+  },
+  {
+   "stops": [
+    21458,
+    35646,
+    23426,
+    21911,
+    20967
+   ],
+   "names": [
+    "Ashoka Pillar",
+    "Ayyappaswamy Temple Madivala",
+    "Central",
+    "Doddy",
+    "Lalbagh Main Gate"
+   ],
+   "reports": 13,
+   "days": 7,
+   "centres": 15,
+   "test": 0,
+   "worst": 6
+  }
+ ],
+ "7": [
+  {
+   "stops": [
+    23577,
+    23657,
+    30456,
+    22202,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "Brigade Road",
+    "JP Nagara 15th Cross",
+    "KR Pura Extension",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 63,
+   "days": 27,
+   "centres": 5,
+   "test": 0,
+   "worst": 54
+  },
+  {
+   "stops": [
+    23577,
+    20673,
+    23657,
+    22202,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "Binny MIll",
+    "Brigade Road",
+    "KR Pura Extension",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 61,
+   "days": 25,
+   "centres": 6,
+   "test": 0,
+   "worst": 51
+  },
+  {
+   "stops": [
+    23577,
+    23657,
+    22202,
+    20967,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "Brigade Road",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 60,
+   "days": 25,
+   "centres": 7,
+   "test": 0,
+   "worst": 51
+  },
+  {
+   "stops": [
+    23577,
+    20673,
+    22202,
+    20967,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "Binny MIll",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 58,
+   "days": 24,
+   "centres": 8,
+   "test": 0,
+   "worst": 50
+  },
+  {
+   "stops": [
+    23577,
+    21911,
+    22202,
+    20967,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "Doddy",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 56,
+   "days": 25,
+   "centres": 9,
+   "test": 0,
+   "worst": 46
+  },
+  {
+   "stops": [
+    20673,
+    21911,
+    22202,
+    20967,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Binny MIll",
+    "Doddy",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 54,
+   "days": 21,
+   "centres": 10,
+   "test": 0,
+   "worst": 44
+  },
+  {
+   "stops": [
+    23577,
+    20673,
+    21911,
+    22202,
+    20967,
+    38026,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "Binny MIll",
+    "Doddy",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 51,
+   "days": 24,
+   "centres": 11,
+   "test": 0,
+   "worst": 42
+  },
+  {
+   "stops": [
+    21458,
+    23577,
+    21911,
+    22202,
+    20967,
+    38026,
+    21232
+   ],
+   "names": [
+    "Ashoka Pillar",
+    "Bilekahalli",
+    "Doddy",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 48,
+   "days": 25,
+   "centres": 12,
+   "test": 0,
+   "worst": 38
+  },
+  {
+   "stops": [
+    21458,
+    20673,
+    21911,
+    22202,
+    20967,
+    38026,
+    21232
+   ],
+   "names": [
+    "Ashoka Pillar",
+    "Binny MIll",
+    "Doddy",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 46,
+   "days": 20,
+   "centres": 13,
+   "test": 0,
+   "worst": 36
+  },
+  {
+   "stops": [
+    21458,
+    23426,
+    21911,
+    22202,
+    20967,
+    38026,
+    21232
+   ],
+   "names": [
+    "Ashoka Pillar",
+    "Central",
+    "Doddy",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 43,
+   "days": 21,
+   "centres": 14,
+   "test": 0,
+   "worst": 33
+  },
+  {
+   "stops": [
+    21458,
+    20673,
+    23426,
+    21911,
+    22202,
+    20967,
+    21232
+   ],
+   "names": [
+    "Ashoka Pillar",
+    "Binny MIll",
+    "Central",
+    "Doddy",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "Town Hall"
+   ],
+   "reports": 39,
+   "days": 19,
+   "centres": 15,
+   "test": 0,
+   "worst": 30
+  },
+  {
+   "stops": [
+    21458,
+    35646,
+    23426,
+    21911,
+    22202,
+    20967,
+    21232
+   ],
+   "names": [
+    "Ashoka Pillar",
+    "Ayyappaswamy Temple Madivala",
+    "Central",
+    "Doddy",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "Town Hall"
+   ],
+   "reports": 36,
+   "days": 20,
+   "centres": 16,
+   "test": 0,
+   "worst": 26
+  },
+  {
+   "stops": [
+    21458,
+    35646,
+    23426,
+    21911,
+    20967,
+    38026,
+    21232
+   ],
+   "names": [
+    "Ashoka Pillar",
+    "Ayyappaswamy Temple Madivala",
+    "Central",
+    "Doddy",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 33,
+   "days": 15,
+   "centres": 17,
+   "test": 0,
+   "worst": 23
+  },
+  {
+   "stops": [
+    21458,
+    35646,
+    20673,
+    23426,
+    21911,
+    20967,
+    21232
+   ],
+   "names": [
+    "Ashoka Pillar",
+    "Ayyappaswamy Temple Madivala",
+    "Binny MIll",
+    "Central",
+    "Doddy",
+    "Lalbagh Main Gate",
+    "Town Hall"
+   ],
+   "reports": 29,
+   "days": 13,
+   "centres": 18,
+   "test": 0,
+   "worst": 20
+  },
+  {
+   "stops": [
+    21458,
+    35646,
+    23426,
+    21911,
+    20806,
+    20967,
+    21232
+   ],
+   "names": [
+    "Ashoka Pillar",
+    "Ayyappaswamy Temple Madivala",
+    "Central",
+    "Doddy",
+    "Halasuru",
+    "Lalbagh Main Gate",
+    "Town Hall"
+   ],
+   "reports": 25,
+   "days": 13,
+   "centres": 19,
+   "test": 0,
+   "worst": 16
+  },
+  {
+   "stops": [
+    21458,
+    35646,
+    20673,
+    23426,
+    21911,
+    20806,
+    20967
+   ],
+   "names": [
+    "Ashoka Pillar",
+    "Ayyappaswamy Temple Madivala",
+    "Binny MIll",
+    "Central",
+    "Doddy",
+    "Halasuru",
+    "Lalbagh Main Gate"
+   ],
+   "reports": 19,
+   "days": 10,
+   "centres": 20,
+   "test": 0,
+   "worst": 12
+  },
+  {
+   "stops": [
+    21458,
+    35646,
+    23426,
+    21911,
+    20806,
+    20967,
+    22318
+   ],
+   "names": [
+    "Ashoka Pillar",
+    "Ayyappaswamy Temple Madivala",
+    "Central",
+    "Doddy",
+    "Halasuru",
+    "Lalbagh Main Gate",
+    "Muslim Colony"
+   ],
+   "reports": 15,
+   "days": 9,
+   "centres": 21,
+   "test": 0,
+   "worst": 8
+  }
+ ]
+}

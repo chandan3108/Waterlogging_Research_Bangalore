@@ -1,0 +1,526 @@
+{
+  "url": "https://routing.openstreetmap.de/routed-foot/table/v1/foot/77.60062,12.9275;77.60112,12.90079;77.56817,12.9653;77.60678,12.97149;77.58758,12.90639;77.69869,13.01143;77.69862,13.01172;77.58449,12.95427;77.58922,12.97677;77.59962,12.92848;77.58375,12.96355;77.56838,12.96381;77.588357,12.978421;77.58549,12.953853;77.584294,12.964041;77.582524,12.956525;77.582081,12.953336;77.60949707,12.9693327;77.5662258,12.9613734;77.5671183,12.96531;77.587557,12.908988;77.5985503,12.8990992?sources=0;1;2;3;4;5;6;7;8;9;10;11&destinations=12;13;14;15;16;17;18;19;20;21&annotations=distance,duration",
+  "stops": [
+    22744,
+    23577,
+    20673,
+    23657,
+    30456,
+    22202,
+    22203,
+    20967,
+    38026,
+    28104,
+    21232,
+    35396
+  ],
+  "clinics": [
+    "healthcare_uphc_73",
+    "healthcare_uphc_83",
+    "healthcare_uphc_91",
+    "healthcare_uphc_95",
+    "healthcare_uphc_104",
+    "healthcare_uphc_124",
+    "healthcare_clinics_40",
+    "healthcare_clinics_41",
+    "healthcare_clinics_72",
+    "healthcare_clinics_104"
+  ],
+  "response": {
+    "code": "Ok",
+    "distances": [
+      [
+        7280.4,
+        3930.4,
+        5456,
+        4517.6,
+        4891.5,
+        5049.9,
+        7333.2,
+        7295.6,
+        3437.7,
+        4046.1
+      ],
+      [
+        11561.3,
+        8371.8,
+        9428.1,
+        8568,
+        8168.4,
+        8925.1,
+        10455.5,
+        10572.6,
+        2376.6,
+        797.2
+      ],
+      [
+        3601.3,
+        2875.4,
+        1911.6,
+        2299.1,
+        2610.7,
+        5312.1,
+        663.7,
+        133.1,
+        8092.1,
+        10264.4
+      ],
+      [
+        3092.9,
+        3687.1,
+        3172.7,
+        3845.5,
+        4043.4,
+        524.9,
+        5542,
+        5175.9,
+        9625.8,
+        9127.6
+      ],
+      [
+        9461,
+        6271.6,
+        7327.8,
+        6467.8,
+        6068.2,
+        8841.2,
+        8355.3,
+        8472.3,
+        289.8,
+        1897.3
+      ],
+      [
+        18579.1,
+        19485.6,
+        18995.1,
+        19644,
+        19841.9,
+        15944.5,
+        21364.3,
+        20998.2,
+        24185.1,
+        24640
+      ],
+      [
+        16494.4,
+        17400.9,
+        16910.3,
+        17559.3,
+        17757.2,
+        13859.7,
+        19279.6,
+        18913.5,
+        22100.4,
+        22555.3
+      ],
+      [
+        3530.7,
+        130,
+        1430.7,
+        430.1,
+        369.3,
+        3891,
+        3149.7,
+        2823.5,
+        6068.8,
+        8241.1
+      ],
+      [
+        598,
+        3224.3,
+        1826.2,
+        2683.5,
+        3178.5,
+        2866.7,
+        3662.4,
+        3286.9,
+        8722.4,
+        10894.7
+      ],
+      [
+        7251.7,
+        3901.7,
+        5945.6,
+        4488.9,
+        4686,
+        5016.7,
+        7127.8,
+        7090.1,
+        3410.4,
+        4018.8
+      ],
+      [
+        2382.2,
+        1511.2,
+        121.6,
+        970.5,
+        1463.9,
+        3491,
+        2443,
+        2076.9,
+        6984.8,
+        9157.2
+      ],
+      [
+        3626.7,
+        2829.2,
+        1927.7,
+        2154.3,
+        2488.8,
+        5328.2,
+        455.3,
+        302.8,
+        7970.2,
+        10142.5
+      ]
+    ],
+    "destinations": [
+      {
+        "hint": "5HIZm-ZyGZt_AQAArAAAAKYBAAAAAAAAwjs4Qg6EpEFw1EpCAAAAAHABAAClAAAAlgEAAAAAAACaCQAA_-afBDgKxgCF558E9QjGAAQAjw8AAAAA",
+        "location": [
+          77.588223,
+          12.978744
+        ],
+        "name": "",
+        "distance": 38.57789549
+      },
+      {
+        "hint": "B79jmhy_Y5pnAAAAfAAAAHkSAAAAAAAAXQhHQStibUFi3w1EAAAAAGMAAAB3AAAAuxEAAAAAAACaCQAAU9yfBAOpxQBS3J8E_ajFAA4ATxEAAAAA",
+        "location": [
+          77.585491,
+          12.953859
+        ],
+        "name": "",
+        "distance": 0.6725900423
+      },
+      {
+        "hint": "FuhmmBnoZpgGAAAAGAAAADMAAACXAQAANaYmPzWmJkDO-MVAh8tAQgUAAAAVAAAAMQAAAIEBAACaCQAAptefBF7QxQCm158EydDFAAQArwUAAAAA",
+        "location": [
+          77.584294,
+          12.963934
+        ],
+        "name": "",
+        "distance": 11.83743929
+      },
+      {
+        "hint": "UM7Bh-TdapiLAQAAewAAAAAAAAAAAAAAsVIeQo0WQ0EAAAAAAAAAADwBAABiAAAAAAAAAAAAAACaCQAA7dCfBGqzxQC80J8EbbPFAAAAPwAAAAAA",
+        "location": [
+          77.582573,
+          12.956522
+        ],
+        "name": "",
+        "distance": 5.326634362
+      },
+      {
+        "hint": "483Bh-zNwYeUAwAARAAAANoCAACsAwAA13W3QjT51kAJ55FCh_27Qt4CAAA2AAAASAIAAPACAACaCQAABM-fBASnxQABz58E-KbFAAIAzxEAAAAA",
+        "location": [
+          77.582084,
+          12.953348
+        ],
+        "name": "",
+        "distance": 1.366881831
+      },
+      {
+        "hint": "91UEgg1WBIJFAQAAzAAAACgAAAAAAAAAsAECQloGo0EkXIFAAAAAAAMBAACkAAAAIAAAAAAAAACaCQAAADqgBHzlxQAZOqAEdeXFAAIATwwAAAAA",
+        "location": [
+          77.609472,
+          12.96934
+        ],
+        "name": "7th Cross Road",
+        "distance": 2.820775413
+      },
+      {
+        "hint": "Ye7Bh7p3XJ8oAQAAOAAAAAAAAAAAAAAAhbnsQUarskAAAAAAAAAAAOwAAAAtAAAAAAAAAAAAAACaCQAAIJGfBFvGxQASkZ8EXcbFAAAAfwAAAAAA",
+        "location": [
+          77.56624,
+          12.961371
+        ],
+        "name": "",
+        "distance": 1.534969146
+      },
+      {
+        "hint": "q2PwgXu83Y0NAAAAygAAAAAAAAAAAAAABsOYP0z-kEEAAAAAAAAAAAkAAACSAAAAAAAAAAAAAACaCQAAjpSfBMTVxQCOlJ8EvtXFAAAAzxAAAAAA",
+        "location": [
+          77.567118,
+          12.965316
+        ],
+        "name": "Cheluvadipalya Road",
+        "distance": 0.6637816423
+      },
+      {
+        "hint": "WmRBgdhkQYFDBAAAKgEAAAAAAAAAAAAAZYPEQi851kEAAAAAAAAAABEDAADXAAAAAAAAAAAAAACaCQAA1-SfBLr5xABl5J8EvPnEAAAAXwsAAAAA",
+        "location": [
+          77.587671,
+          12.908986
+        ],
+        "name": "21st Main Road",
+        "distance": 12.37294383
+      },
+      {
+        "hint": "3siAhqxde4wrAQAA7wAAAAwLAACuAQAAtx3wQXsZvkEpY41DSvsrQu8AAAC_AAAA2AgAAFgBAACaCQAA2g6gBD_TxABWD6AEG9PEAAoADwEAAAAA",
+        "location": [
+          77.598426,
+          12.899135
+        ],
+        "name": "",
+        "distance": 14.03570986
+      }
+    ],
+    "durations": [
+      [
+        5836,
+        3152.2,
+        4372.8,
+        3621.8,
+        3922.7,
+        4048.5,
+        5876.8,
+        5854.6,
+        2750.3,
+        3243.2
+      ],
+      [
+        9242.9,
+        6701.9,
+        7546.7,
+        6858.9,
+        6538.9,
+        7144.7,
+        8368.9,
+        8470.8,
+        1902.9,
+        639.8
+      ],
+      [
+        2881.3,
+        2302,
+        1529.2,
+        1841.1,
+        2098.8,
+        4249,
+        530.8,
+        106.4,
+        6484.3,
+        8222.9
+      ],
+      [
+        2476.1,
+        2949.9,
+        2537.8,
+        3078.5,
+        3234.8,
+        419.9,
+        4433.6,
+        4140.4,
+        7703.3,
+        7312.5
+      ],
+      [
+        7560.7,
+        5019.7,
+        5864.5,
+        5176.7,
+        4856.7,
+        7077.2,
+        6686.7,
+        6788.6,
+        232,
+        1518.5
+      ],
+      [
+        14868.9,
+        15594.4,
+        15203.9,
+        15723,
+        15879.3,
+        12761.6,
+        17099.7,
+        16806.5,
+        19358.1,
+        19728.4
+      ],
+      [
+        13201.3,
+        13926.8,
+        13536.3,
+        14055.4,
+        14211.7,
+        11094,
+        15432.1,
+        15138.9,
+        17690.5,
+        18060.8
+      ],
+      [
+        2814.1,
+        104,
+        1144.4,
+        343.8,
+        295.3,
+        3112.8,
+        2525.6,
+        2260.4,
+        4857.4,
+        6596
+      ],
+      [
+        478.3,
+        2579.6,
+        1450.9,
+        2146.8,
+        2542.7,
+        2295.6,
+        2930.4,
+        2629.8,
+        6980.3,
+        8718.9
+      ],
+      [
+        5809.1,
+        3125.3,
+        4762,
+        3594.9,
+        3754.2,
+        4019.8,
+        5708.3,
+        5686.1,
+        2728.1,
+        3221
+      ],
+      [
+        1895.2,
+        1208.8,
+        97.1,
+        776,
+        1170.8,
+        2792,
+        1954.6,
+        1661.4,
+        5590,
+        7328.6
+      ],
+      [
+        2901.8,
+        2264.8,
+        1542.3,
+        1729.3,
+        1995.1,
+        4262.1,
+        364.3,
+        242.1,
+        6380.6,
+        8119.2
+      ]
+    ],
+    "sources": [
+      {
+        "hint": "BFGNgIUXUZ9-AAAAjQAAALsEAAAAAAAAFqYNQX2fHUF4eqlCAAAAAEcAAABPAAAApgIAAAAAAACaCQAAPhegBA1CxQBsF6AEDELFAAQAHwAAAAAA",
+        "location": [
+          77.600574,
+          12.927501
+        ],
+        "name": "Bannerghatta Road",
+        "distance": 4.993018788
+      },
+      {
+        "hint": "vcUuic93fIsOAAAAsAAAAP0AAAAAAAAARzOAPxD4REENlo1BAAAAAAgAAABiAAAAjgAAAAAAAACaCQAAWBmgBLfZxABgGaAEttnEAAIAjwsAAAAA",
+        "location": [
+          77.601112,
+          12.900791
+        ],
+        "name": "Bannerghatta Road",
+        "distance": 0.875158504
+      },
+      {
+        "hint": "smPwgfwgXJ-uAAAAgAEAAAAAAADrAAAAEUZfQSl19UEAAAAAbpSWQW8AAAD2AAAAAAAAAJcAAACaCQAAxpifBLXVxQCqmJ8EtNXFAAAAXxYAAAAA",
+        "location": [
+          77.568198,
+          12.965301
+        ],
+        "name": "Doctor TCM Royan Road",
+        "distance": 3.039890666
+      },
+      {
+        "hint": "RGaOgNtmuYMmAAAALQAAAOoDAAAAAAAAWeMvQPOeRUCUVYxCAAAAABUAAAAaAAAAMQIAAAAAAACaCQAAei-gBNXtxQB8L6AE4u3FAAQAPwYAAAAA",
+        "location": [
+          77.606778,
+          12.971477
+        ],
+        "name": "",
+        "distance": 1.454471002
+      },
+      {
+        "hint": "ZmZhmukGlJsJAAAAPQAAAC4AAAAuBgAA0kCRP8g_6UCqP7JAacA9QwkAAAA6AAAALQAAAO8FAACaCQAAjuSfBM3vxAB85J8Elu_EAAIA_xEAAAAA",
+        "location": [
+          77.587598,
+          12.906445
+        ],
+        "name": "",
+        "distance": 6.390484058
+      },
+      {
+        "hint": "1zRmhglKkJgxAAAA5QIAAAAAAAB7BgAA2lOdQAgslEIAAAAAt-QlQycAAABRAgAAAAAAADAFAACaCQAAv5ahBDWKxgCClqEE5onGAAAA7wcAAAAA",
+        "location": [
+          77.698751,
+          13.011509
+        ],
+        "name": "",
+        "distance": 10.96211678
+      },
+      {
+        "hint": "Jx45iJ6HZZALAAAAkwEAAAAAAACBAQAAQjOJPwJMIUIAAAAAeCUaQggAAABDAQAAAAAAADQBAACaCQAAJpahBNuKxgA8lqEECIvGAAAAfxIAAAAA",
+        "location": [
+          77.698598,
+          13.011675
+        ],
+        "name": "",
+        "distance": 5.520806876
+      },
+      {
+        "hint": "oryFi1Pzspu6AAAATgEAAFsBAABhAgAAmCdRQaHaukHybMJBXIAqQmgAAAC7AAAAwgAAAFUBAACaCQAActifBLOqxQBq2J8EnqrFAAIA7wYAAAAA",
+        "location": [
+          77.584498,
+          12.954291
+        ],
+        "name": "Lalbagh Fort Road",
+        "distance": 2.480078083
+      },
+      {
+        "hint": "dpjDnIGYw5wHAAAAFAAAAAAAAAAAAAAA5gFuPzDBFEAAAAAAAAAAAAcAAAATAAAAAAAAAAAAAACaCQAA5uqfBIQCxgDk6p8EggLGAAAAfwgAAAAA",
+        "location": [
+          77.589222,
+          12.976772
+        ],
+        "name": "",
+        "distance": 0.3099054937
+      },
+      {
+        "hint": "csQ-gZfP9ZCIAgAAywEAAPcIAAAAAAAAgIBPQmS7EkImozdDAAAAAJ4BAAAmAQAAvQUAAAAAAACaCQAAgxOgBKNFxQCEE6AE4EXFAAIArwUAAAAA",
+        "location": [
+          77.599619,
+          12.928419
+        ],
+        "name": "Swagath Road",
+        "distance": 6.749293301
+      },
+      {
+        "hint": "WoiQgF72apgfAQAAlgIAAAAAAAAAAAAAHzuhQQX-OEIAAAAAAAAAAKAAAABzAQAAAAAAAAAAAACaCQAAhNWfBOnOxQCG1Z8E3s7FAAAAXxAAAAAA",
+        "location": [
+          77.583748,
+          12.963561
+        ],
+        "name": "NR Road",
+        "distance": 1.236127476
+      },
+      {
+        "hint": "OjK5kZ-TNpiRAAAASgAAAAAAAADCBAAA4sk7QT0rukAAAAAABRTDQl0AAAAvAAAAAAAAAA0DAACaCQAAkJmfBLHPxQB8mZ8E4s_FAAAATwQAAAAA",
+        "location": [
+          77.5684,
+          12.963761
+        ],
+        "name": "Sultan Road",
+        "distance": 5.83904919
+      }
+    ]
+  }
+}

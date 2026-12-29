@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.ruff_cache/
+.DS_Store
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/One-Stop-Short.pdf
+data/stops.csv
+data/external/*.kml
+griev_*.csv

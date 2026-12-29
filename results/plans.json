@@ -1,0 +1,272 @@
+{
+ "rank": {
+  "stops": [
+   22202,
+   22203,
+   21232,
+   28104,
+   22744
+  ],
+  "names": [
+   "KR Pura Extension",
+   "KR Pura Extension",
+   "Town Hall",
+   "Sagar Hospital",
+   "Ananda Ashrama (BGT Rd)"
+  ],
+  "reports": 33,
+  "days": 18,
+  "centres": 1,
+  "test": 0,
+  "worst": 27,
+  "pairing": [
+   null,
+   null,
+   "Dasappa UPHC",
+   null,
+   null
+  ],
+  "matched": 1,
+  "remaining": 0
+ },
+ "greedy": {
+  "stops": [
+   22202,
+   21232,
+   28104,
+   38026,
+   23577
+  ],
+  "names": [
+   "KR Pura Extension",
+   "Town Hall",
+   "Sagar Hospital",
+   "MS Building",
+   "Bilekahalli"
+  ],
+  "reports": 49,
+  "days": 24,
+  "centres": 3,
+  "test": 0,
+  "worst": 43,
+  "pairing": [
+   null,
+   "Dasappa UPHC",
+   null,
+   "RAJAJINAGARA",
+   "Vinayakanagar"
+  ],
+  "matched": 3,
+  "remaining": 2
+ },
+ "max": {
+  "stops": [
+   23577,
+   22202,
+   38026,
+   28104,
+   21232
+  ],
+  "names": [
+   "Bilekahalli",
+   "KR Pura Extension",
+   "MS Building",
+   "Sagar Hospital",
+   "Town Hall"
+  ],
+  "reports": 49,
+  "days": 24,
+  "centres": 3,
+  "test": 0,
+  "worst": 43,
+  "pairing": [
+   "Vinayakanagar",
+   null,
+   "RAJAJINAGARA",
+   null,
+   "Dasappa UPHC"
+  ],
+  "matched": 3,
+  "remaining": 2
+ },
+ "floor5": {
+  "stops": [
+   22202,
+   20967,
+   38026,
+   28104,
+   21232
+  ],
+  "names": [
+   "KR Pura Extension",
+   "Lalbagh Main Gate",
+   "MS Building",
+   "Sagar Hospital",
+   "Town Hall"
+  ],
+  "reports": 46,
+  "days": 20,
+  "centres": 5,
+  "test": 0,
+  "worst": 38,
+  "pairing": [
+   null,
+   "Shankarnagar UPHC",
+   "RAJAJINAGARA",
+   null,
+   "Dasappa UPHC"
+  ],
+  "matched": 3,
+  "remaining": 2
+ },
+ "maximin": {
+  "stops": [
+   23577,
+   22202,
+   38026,
+   28104,
+   21232
+  ],
+  "names": [
+   "Bilekahalli",
+   "KR Pura Extension",
+   "MS Building",
+   "Sagar Hospital",
+   "Town Hall"
+  ],
+  "reports": 49,
+  "days": 24,
+  "centres": 3,
+  "test": 0,
+  "worst": 43,
+  "pairing": [
+   "Vinayakanagar",
+   null,
+   "RAJAJINAGARA",
+   null,
+   "Dasappa UPHC"
+  ],
+  "matched": 3,
+  "remaining": 2
+ },
+ "maximin5": {
+  "stops": [
+   22202,
+   20967,
+   38026,
+   28104,
+   21232
+  ],
+  "names": [
+   "KR Pura Extension",
+   "Lalbagh Main Gate",
+   "MS Building",
+   "Sagar Hospital",
+   "Town Hall"
+  ],
+  "reports": 46,
+  "days": 20,
+  "centres": 5,
+  "test": 0,
+  "worst": 38,
+  "pairing": [
+   null,
+   "Shankarnagar UPHC",
+   "RAJAJINAGARA",
+   null,
+   "Dasappa UPHC"
+  ],
+  "matched": 3,
+  "remaining": 2
+ },
+ "23706": {
+  "stops": [
+   22202,
+   38026,
+   23706,
+   28104,
+   21232
+  ],
+  "names": [
+   "KR Pura Extension",
+   "MS Building",
+   "Panathuru Circle",
+   "Sagar Hospital",
+   "Town Hall"
+  ],
+  "reports": 45,
+  "days": 22,
+  "centres": 2,
+  "test": 0,
+  "worst": 38,
+  "pairing": [
+   null,
+   "RAJAJINAGARA",
+   null,
+   null,
+   "Dasappa UPHC"
+  ],
+  "matched": 2,
+  "remaining": 1
+ },
+ "23705": {
+  "stops": [
+   22202,
+   38026,
+   23705,
+   28104,
+   21232
+  ],
+  "names": [
+   "KR Pura Extension",
+   "MS Building",
+   "Panathuru",
+   "Sagar Hospital",
+   "Town Hall"
+  ],
+  "reports": 44,
+  "days": 22,
+  "centres": 2,
+  "test": 0,
+  "worst": 38,
+  "pairing": [
+   null,
+   "RAJAJINAGARA",
+   null,
+   null,
+   "Dasappa UPHC"
+  ],
+  "matched": 2,
+  "remaining": 1
+ },
+ "paired": {
+  "stops": [
+   23577,
+   23657,
+   30456,
+   38026,
+   21232
+  ],
+  "names": [
+   "Bilekahalli",
+   "Brigade Road",
+   "JP Nagara 15th Cross",
+   "MS Building",
+   "Town Hall"
+  ],
+  "reports": 41,
+  "days": 20,
+  "centres": 5,
+  "test": 0,
+  "worst": 33,
+  "pairing": [
+   "Vinayakanagar",
+   "DR B R Ambedkar",
+   "Sarakki",
+   "RAJAJINAGARA",
+   "Dasappa UPHC"
+  ],
+  "matched": 5,
+  "remaining": 4
+ }
+}

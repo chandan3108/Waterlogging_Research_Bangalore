@@ -1,0 +1,122 @@
+{
+ "2": {
+  "stops": [
+   22202,
+   20967,
+   38026,
+   28104,
+   21232
+  ],
+  "names": [
+   "KR Pura Extension",
+   "Lalbagh Main Gate",
+   "MS Building",
+   "Sagar Hospital",
+   "Town Hall"
+  ],
+  "reports": 46,
+  "days": 20,
+  "centres": 5,
+  "test": 0,
+  "worst": 38,
+  "pairing": [
+   null,
+   "Shankarnagar UPHC",
+   "RAJAJINAGARA",
+   null,
+   "Dasappa UPHC"
+  ],
+  "matched": 3,
+  "remaining": 2
+ },
+ "3": {
+  "stops": [
+   23577,
+   20673,
+   22202,
+   38026,
+   21232
+  ],
+  "names": [
+   "Bilekahalli",
+   "Binny MIll",
+   "KR Pura Extension",
+   "MS Building",
+   "Town Hall"
+  ],
+  "reports": 44,
+  "days": 23,
+  "centres": 5,
+  "test": 0,
+  "worst": 37,
+  "pairing": [
+   "Vinayakanagar",
+   "Chamarajapet",
+   null,
+   "RAJAJINAGARA",
+   "Dasappa UPHC"
+  ],
+  "matched": 4,
+  "remaining": 3
+ },
+ "4": {
+  "stops": [
+   20673,
+   22202,
+   20967,
+   38026,
+   21232
+  ],
+  "names": [
+   "Binny MIll",
+   "KR Pura Extension",
+   "Lalbagh Main Gate",
+   "MS Building",
+   "Town Hall"
+  ],
+  "reports": 41,
+  "days": 18,
+  "centres": 7,
+  "test": 0,
+  "worst": 34,
+  "pairing": [
+   "Chamarajapet",
+   null,
+   "Shankarnagar UPHC",
+   "RAJAJINAGARA",
+   "Dasappa UPHC"
+  ],
+  "matched": 4,
+  "remaining": 4
+ },
+ "5": {
+  "stops": [
+   21911,
+   22202,
+   20967,
+   38026,
+   21232
+  ],
+  "names": [
+   "Doddy",
+   "KR Pura Extension",
+   "Lalbagh Main Gate",
+   "MS Building",
+   "Town Hall"
+  ],
+  "reports": 39,
+  "days": 19,
+  "centres": 8,
+  "test": 0,
+  "worst": 30,
+  "pairing": [
+   "IRCS UPHC",
+   null,
+   "Shankarnagar UPHC",
+   "RAJAJINAGARA",
+   "Dasappa UPHC"
+  ],
+  "matched": 4,
+  "remaining": 5
+ }
+}

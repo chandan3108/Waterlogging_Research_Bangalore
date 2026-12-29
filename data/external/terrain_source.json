@@ -1,0 +1,15 @@
+{
+  "url": "https://bhuvan-ras2.nrsc.gov.in/cgi-bin/mapserv.exe?map=/ms4w/apps/mapfiles/disaster_hyd.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=low_lying_bengaluru_09092022&STYLES=&SRS=EPSG:4326&BBOX=77.43,12.82,77.79,13.15&WIDTH=1800&HEIGHT=1650&FORMAT=image/png&TRANSPARENT=TRUE",
+  "sha256": "c5864e843bd821d51535d3b129f897c441a4ef455083d1c5f6a16365f7e20273",
+  "size": [
+    1800,
+    1650
+  ],
+  "legend": "https://bhuvan-app1.nrsc.gov.in/disaster/usrtasks/flood/img/bng_fld.png",
+  "low_lying": [
+    255,
+    122,
+    255,
+    255
+  ]
+}

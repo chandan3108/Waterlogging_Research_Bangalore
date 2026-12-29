@@ -1,0 +1,738 @@
+{
+ "authenticated": [
+  {
+   "stops": [
+    23577,
+    22202,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "KR Pura Extension",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 47,
+   "days": 24,
+   "centres": 3,
+   "test": 2,
+   "worst": 42,
+   "pairing": [
+    "Vinayakanagar",
+    null,
+    "RAJAJINAGARA",
+    null,
+    "Dasappa UPHC"
+   ],
+   "matched": 3,
+   "remaining": 2
+  },
+  {
+   "stops": [
+    22202,
+    20967,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 44,
+   "days": 20,
+   "centres": 5,
+   "test": 2,
+   "worst": 36,
+   "pairing": [
+    null,
+    "Shankarnagar UPHC",
+    "RAJAJINAGARA",
+    null,
+    "Dasappa UPHC"
+   ],
+   "matched": 3,
+   "remaining": 2
+  },
+  {
+   "stops": [
+    23577,
+    23657,
+    30456,
+    38026,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "Brigade Road",
+    "JP Nagara 15th Cross",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 39,
+   "days": 20,
+   "centres": 5,
+   "test": 2,
+   "worst": 32,
+   "pairing": [
+    "Vinayakanagar",
+    "DR B R Ambedkar",
+    "Sarakki",
+    "RAJAJINAGARA",
+    "Dasappa UPHC"
+   ],
+   "matched": 5,
+   "remaining": 4
+  }
+ ],
+ "remove peak day": [
+  {
+   "stops": [
+    23577,
+    22202,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "KR Pura Extension",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 44,
+   "days": 23,
+   "centres": 3,
+   "test": 5,
+   "worst": 38,
+   "pairing": [
+    "Vinayakanagar",
+    null,
+    "RAJAJINAGARA",
+    null,
+    "Dasappa UPHC"
+   ],
+   "matched": 3,
+   "remaining": 2
+  },
+  {
+   "stops": [
+    23577,
+    20673,
+    22202,
+    38026,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "Binny MIll",
+    "KR Pura Extension",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 40,
+   "days": 22,
+   "centres": 5,
+   "test": 4,
+   "worst": 33,
+   "pairing": [
+    "Vinayakanagar",
+    "Chamarajapet",
+    null,
+    "RAJAJINAGARA",
+    "Dasappa UPHC"
+   ],
+   "matched": 4,
+   "remaining": 3
+  },
+  {
+   "stops": [
+    23577,
+    23657,
+    32206,
+    38026,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "Brigade Road",
+    "Cantonment Railway Station",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 37,
+   "days": 19,
+   "centres": 5,
+   "test": 3,
+   "worst": 28,
+   "pairing": [
+    "Vinayakanagar",
+    "DR B R Ambedkar",
+    "UPHC Vasanthnagar",
+    "RAJAJINAGARA",
+    "Dasappa UPHC"
+   ],
+   "matched": 5,
+   "remaining": 4
+  }
+ ],
+ "remove three peak days": [
+  {
+   "stops": [
+    22744,
+    23577,
+    35768,
+    22202,
+    20981
+   ],
+   "names": [
+    "Ananda Ashrama (BGT Rd)",
+    "Bilekahalli",
+    "Central Silk Board",
+    "KR Pura Extension",
+    "Maharani College"
+   ],
+   "reports": 34,
+   "days": 19,
+   "centres": 2,
+   "test": 6,
+   "worst": 23,
+   "pairing": [
+    null,
+    "Vinayakanagar",
+    null,
+    null,
+    "RAJAJINAGARA"
+   ],
+   "matched": 2,
+   "remaining": 1
+  },
+  {
+   "stops": [
+    22744,
+    23577,
+    20806,
+    22202,
+    20981
+   ],
+   "names": [
+    "Ananda Ashrama (BGT Rd)",
+    "Bilekahalli",
+    "Halasuru",
+    "KR Pura Extension",
+    "Maharani College"
+   ],
+   "reports": 29,
+   "days": 20,
+   "centres": 5,
+   "test": 6,
+   "worst": 24,
+   "pairing": [
+    null,
+    "Vinayakanagar",
+    "UPHC Murphy Town",
+    null,
+    "RAJAJINAGARA"
+   ],
+   "matched": 3,
+   "remaining": 2
+  },
+  {
+   "stops": [
+    23577,
+    38867,
+    30456,
+    20981,
+    21138
+   ],
+   "names": [
+    "Bilekahalli",
+    "Domlur Marriad Accomodation",
+    "JP Nagara 15th Cross",
+    "Maharani College",
+    "Roopena Agrahara"
+   ],
+   "reports": 27,
+   "days": 14,
+   "centres": 5,
+   "test": 5,
+   "worst": 20,
+   "pairing": [
+    "Vinayakanagar",
+    "UPHC Domaluru",
+    "Sarakki",
+    "RAJAJINAGARA",
+    "ROOPENAGRAHARA UPHC"
+   ],
+   "matched": 5,
+   "remaining": 4
+  }
+ ],
+ "same grid and day": [
+  {
+   "stops": [
+    23577,
+    22202,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "KR Pura Extension",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 44,
+   "days": 24,
+   "centres": 3,
+   "test": 5,
+   "worst": 38,
+   "pairing": [
+    "Vinayakanagar",
+    null,
+    "RAJAJINAGARA",
+    null,
+    "Dasappa UPHC"
+   ],
+   "matched": 3,
+   "remaining": 2
+  },
+  {
+   "stops": [
+    23577,
+    22202,
+    20967,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 40,
+   "days": 22,
+   "centres": 5,
+   "test": 4,
+   "worst": 34,
+   "pairing": [
+    "Vinayakanagar",
+    null,
+    "Shankarnagar UPHC",
+    null,
+    "Dasappa UPHC"
+   ],
+   "matched": 3,
+   "remaining": 2
+  },
+  {
+   "stops": [
+    23577,
+    32206,
+    30456,
+    38026,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "Cantonment Railway Station",
+    "JP Nagara 15th Cross",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 36,
+   "days": 21,
+   "centres": 5,
+   "test": 4,
+   "worst": 31,
+   "pairing": [
+    "Vinayakanagar",
+    "UPHC Vasanthnagar",
+    "Sarakki",
+    "RAJAJINAGARA",
+    "Dasappa UPHC"
+   ],
+   "matched": 5,
+   "remaining": 4
+  }
+ ],
+ "before April": [
+  {
+   "stops": [
+    23657,
+    30456,
+    22202,
+    38026,
+    21232
+   ],
+   "names": [
+    "Brigade Road",
+    "JP Nagara 15th Cross",
+    "KR Pura Extension",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 40,
+   "days": 18,
+   "centres": 4,
+   "test": 6,
+   "worst": 31,
+   "pairing": [
+    "DR B R Ambedkar",
+    "Sarakki",
+    null,
+    "RAJAJINAGARA",
+    "Dasappa UPHC"
+   ],
+   "matched": 4,
+   "remaining": 3
+  },
+  {
+   "stops": [
+    23657,
+    22202,
+    20967,
+    38026,
+    21232
+   ],
+   "names": [
+    "Brigade Road",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 37,
+   "days": 16,
+   "centres": 6,
+   "test": 6,
+   "worst": 28,
+   "pairing": [
+    "DR B R Ambedkar",
+    null,
+    "Shankarnagar UPHC",
+    "RAJAJINAGARA",
+    "Dasappa UPHC"
+   ],
+   "matched": 4,
+   "remaining": 3
+  },
+  {
+   "stops": [
+    23657,
+    38867,
+    30456,
+    38026,
+    21232
+   ],
+   "names": [
+    "Brigade Road",
+    "Domlur Marriad Accomodation",
+    "JP Nagara 15th Cross",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 37,
+   "days": 13,
+   "centres": 5,
+   "test": 4,
+   "worst": 29,
+   "pairing": [
+    "DR B R Ambedkar",
+    "UPHC Domaluru",
+    "Sarakki",
+    "RAJAJINAGARA",
+    "Dasappa UPHC"
+   ],
+   "matched": 5,
+   "remaining": 4
+  }
+ ],
+ "uphc": [
+  {
+   "stops": [
+    23657,
+    22202,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Brigade Road",
+    "KR Pura Extension",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 49,
+   "days": 21,
+   "centres": 3,
+   "test": 0,
+   "worst": 40,
+   "pairing": [
+    "DR B R Ambedkar",
+    null,
+    "RAJAJINAGARA",
+    null,
+    "Dasappa UPHC"
+   ],
+   "matched": 3,
+   "remaining": 2
+  },
+  {
+   "stops": [
+    22202,
+    20967,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 46,
+   "days": 20,
+   "centres": 5,
+   "test": 0,
+   "worst": 38,
+   "pairing": [
+    null,
+    "Shankarnagar UPHC",
+    "RAJAJINAGARA",
+    null,
+    "Dasappa UPHC"
+   ],
+   "matched": 3,
+   "remaining": 2
+  },
+  {
+   "stops": [
+    23657,
+    38867,
+    38026,
+    23790,
+    21232
+   ],
+   "names": [
+    "Brigade Road",
+    "Domlur Marriad Accomodation",
+    "MS Building",
+    "TV Tower",
+    "Town Hall"
+   ],
+   "reports": 40,
+   "days": 15,
+   "centres": 5,
+   "test": 0,
+   "worst": 30,
+   "pairing": [
+    "DR B R Ambedkar",
+    "UPHC Domaluru",
+    "RAJAJINAGARA",
+    "UPHC M R PALYA",
+    "Dasappa UPHC"
+   ],
+   "matched": 5,
+   "remaining": 4
+  }
+ ],
+ "clinics": [
+  {
+   "stops": [
+    23577,
+    22202,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "KR Pura Extension",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 49,
+   "days": 24,
+   "centres": 1,
+   "test": 0,
+   "worst": 43,
+   "pairing": [
+    "Vinayakanagar",
+    null,
+    null,
+    null,
+    null
+   ],
+   "matched": 1,
+   "remaining": 0
+  },
+  {
+   "stops": [
+    23577,
+    20673,
+    22202,
+    22235,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "Binny MIll",
+    "KR Pura Extension",
+    "Madivala Masidi",
+    "Town Hall"
+   ],
+   "reports": 37,
+   "days": 21,
+   "centres": 5,
+   "test": 0,
+   "worst": 31,
+   "pairing": [
+    "Vinayakanagar",
+    "Chamarajapet",
+    null,
+    "Kempegowda",
+    null
+   ],
+   "matched": 3,
+   "remaining": 3
+  },
+  {
+   "stops": [
+    23577,
+    20673,
+    20704,
+    30456,
+    21043
+   ],
+   "names": [
+    "Bilekahalli",
+    "Binny MIll",
+    "Central Silk Board",
+    "JP Nagara 15th Cross",
+    "Mysore Road TollGate"
+   ],
+   "reports": 27,
+   "days": 17,
+   "centres": 6,
+   "test": 0,
+   "worst": 21,
+   "pairing": [
+    "Vinayakanagar",
+    "Chamarajapet",
+    "Btmlayout",
+    "Sarakki",
+    "Devrajursnagar"
+   ],
+   "matched": 5,
+   "remaining": 4
+  }
+ ],
+ "omit RAJAJINAGARA": [
+  {
+   "stops": [
+    23577,
+    22202,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "KR Pura Extension",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 49,
+   "days": 24,
+   "centres": 2,
+   "test": 0,
+   "worst": 43,
+   "pairing": [
+    "Vinayakanagar",
+    null,
+    null,
+    null,
+    "Dasappa UPHC"
+   ],
+   "matched": 2,
+   "remaining": 1
+  },
+  {
+   "stops": [
+    23577,
+    22202,
+    20967,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 44,
+   "days": 22,
+   "centres": 5,
+   "test": 0,
+   "worst": 37,
+   "pairing": [
+    "Vinayakanagar",
+    null,
+    "Shankarnagar UPHC",
+    null,
+    "Dasappa UPHC"
+   ],
+   "matched": 3,
+   "remaining": 2
+  },
+  {
+   "stops": [
+    23577,
+    23657,
+    38867,
+    30456,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "Brigade Road",
+    "Domlur Marriad Accomodation",
+    "JP Nagara 15th Cross",
+    "Town Hall"
+   ],
+   "reports": 39,
+   "days": 20,
+   "centres": 5,
+   "test": 0,
+   "worst": 33,
+   "pairing": [
+    "Vinayakanagar",
+    "DR B R Ambedkar",
+    "UPHC Domaluru",
+    "Sarakki",
+    "Dasappa UPHC"
+   ],
+   "matched": 5,
+   "remaining": 4
+  }
+ ]
+}

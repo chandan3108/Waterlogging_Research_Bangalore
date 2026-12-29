@@ -1,0 +1,613 @@
+[
+ {
+  "setting": "150/300",
+  "eligible": 332,
+  "reachable": 263,
+  "unconstrained": {
+   "stops": [
+    23871,
+    35164,
+    33177,
+    28104,
+    23790
+   ],
+   "names": [
+    "Bilekahalli",
+    "Bommanahalli",
+    "JP Nagara 15th Cross",
+    "Sagar Hospital",
+    "TV Tower"
+   ],
+   "reports": 32,
+   "days": 17,
+   "centres": 1,
+   "test": 0,
+   "worst": 26
+  },
+  "at_least_five": {
+   "stops": [
+    23871,
+    21943,
+    33177,
+    20967,
+    28104
+   ],
+   "names": [
+    "Bilekahalli",
+    "Frazer Town",
+    "JP Nagara 15th Cross",
+    "Lalbagh Main Gate",
+    "Sagar Hospital"
+   ],
+   "reports": 26,
+   "days": 15,
+   "centres": 5,
+   "test": 0,
+   "worst": 19
+  }
+ },
+ {
+  "setting": "150/500",
+  "eligible": 332,
+  "reachable": 263,
+  "unconstrained": {
+   "stops": [
+    23577,
+    35164,
+    33177,
+    28104,
+    23790
+   ],
+   "names": [
+    "Bilekahalli",
+    "Bommanahalli",
+    "JP Nagara 15th Cross",
+    "Sagar Hospital",
+    "TV Tower"
+   ],
+   "reports": 32,
+   "days": 17,
+   "centres": 3,
+   "test": 0,
+   "worst": 26
+  },
+  "at_least_five": {
+   "stops": [
+    35164,
+    33177,
+    20967,
+    28104,
+    23790
+   ],
+   "names": [
+    "Bommanahalli",
+    "JP Nagara 15th Cross",
+    "Lalbagh Main Gate",
+    "Sagar Hospital",
+    "TV Tower"
+   ],
+   "reports": 30,
+   "days": 14,
+   "centres": 5,
+   "test": 0,
+   "worst": 22
+  }
+ },
+ {
+  "setting": "150/700",
+  "eligible": 332,
+  "reachable": 263,
+  "unconstrained": {
+   "stops": [
+    23577,
+    35164,
+    33177,
+    28104,
+    23790
+   ],
+   "names": [
+    "Bilekahalli",
+    "Bommanahalli",
+    "JP Nagara 15th Cross",
+    "Sagar Hospital",
+    "TV Tower"
+   ],
+   "reports": 32,
+   "days": 17,
+   "centres": 4,
+   "test": 0,
+   "worst": 26
+  },
+  "at_least_five": {
+   "stops": [
+    35164,
+    33177,
+    22433,
+    28104,
+    23790
+   ],
+   "names": [
+    "Bommanahalli",
+    "JP Nagara 15th Cross",
+    "R V Teachers College",
+    "Sagar Hospital",
+    "TV Tower"
+   ],
+   "reports": 31,
+   "days": 15,
+   "centres": 5,
+   "test": 0,
+   "worst": 25
+  }
+ },
+ {
+  "setting": "250/300",
+  "eligible": 486,
+  "reachable": 372,
+  "unconstrained": {
+   "stops": [
+    23871,
+    22202,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "KR Pura Extension",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 49,
+   "days": 24,
+   "centres": 3,
+   "test": 0,
+   "worst": 43
+  },
+  "at_least_five": {
+   "stops": [
+    23871,
+    22202,
+    20967,
+    38026,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 43,
+   "days": 23,
+   "centres": 5,
+   "test": 0,
+   "worst": 36
+  }
+ },
+ {
+  "setting": "250/500",
+  "eligible": 486,
+  "reachable": 372,
+  "unconstrained": {
+   "stops": [
+    23577,
+    22202,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "KR Pura Extension",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 49,
+   "days": 24,
+   "centres": 3,
+   "test": 0,
+   "worst": 43
+  },
+  "at_least_five": {
+   "stops": [
+    22202,
+    20967,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 46,
+   "days": 20,
+   "centres": 5,
+   "test": 0,
+   "worst": 38
+  }
+ },
+ {
+  "setting": "250/700",
+  "eligible": 486,
+  "reachable": 372,
+  "unconstrained": {
+   "stops": [
+    23577,
+    22202,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "KR Pura Extension",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 49,
+   "days": 24,
+   "centres": 3,
+   "test": 0,
+   "worst": 43
+  },
+  "at_least_five": {
+   "stops": [
+    22202,
+    20967,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 46,
+   "days": 20,
+   "centres": 5,
+   "test": 0,
+   "worst": 38
+  }
+ },
+ {
+  "setting": "350/300",
+  "eligible": 686,
+  "reachable": 434,
+  "unconstrained": {
+   "stops": [
+    38867,
+    30457,
+    22202,
+    20981,
+    21231
+   ],
+   "names": [
+    "Domlur Marriad Accomodation",
+    "JP Nagara 3rd Phase",
+    "KR Pura Extension",
+    "Maharani College",
+    "Town Hall"
+   ],
+   "reports": 55,
+   "days": 24,
+   "centres": 2,
+   "test": 0,
+   "worst": 44
+  },
+  "at_least_five": {
+   "stops": [
+    21457,
+    38867,
+    30457,
+    22202,
+    21231
+   ],
+   "names": [
+    "Ashoka Pillar",
+    "Domlur Marriad Accomodation",
+    "JP Nagara 3rd Phase",
+    "KR Pura Extension",
+    "Town Hall"
+   ],
+   "reports": 48,
+   "days": 22,
+   "centres": 5,
+   "test": 0,
+   "worst": 37
+  }
+ },
+ {
+  "setting": "350/500",
+  "eligible": 686,
+  "reachable": 434,
+  "unconstrained": {
+   "stops": [
+    38867,
+    30457,
+    22202,
+    20981,
+    21231
+   ],
+   "names": [
+    "Domlur Marriad Accomodation",
+    "JP Nagara 3rd Phase",
+    "KR Pura Extension",
+    "Maharani College",
+    "Town Hall"
+   ],
+   "reports": 55,
+   "days": 24,
+   "centres": 3,
+   "test": 0,
+   "worst": 44
+  },
+  "at_least_five": {
+   "stops": [
+    20673,
+    38867,
+    22202,
+    20981,
+    21231
+   ],
+   "names": [
+    "Binny MIll",
+    "Domlur Marriad Accomodation",
+    "KR Pura Extension",
+    "Maharani College",
+    "Town Hall"
+   ],
+   "reports": 50,
+   "days": 22,
+   "centres": 5,
+   "test": 0,
+   "worst": 42
+  }
+ },
+ {
+  "setting": "350/700",
+  "eligible": 686,
+  "reachable": 434,
+  "unconstrained": {
+   "stops": [
+    38867,
+    30457,
+    22202,
+    20981,
+    21231
+   ],
+   "names": [
+    "Domlur Marriad Accomodation",
+    "JP Nagara 3rd Phase",
+    "KR Pura Extension",
+    "Maharani College",
+    "Town Hall"
+   ],
+   "reports": 55,
+   "days": 24,
+   "centres": 5,
+   "test": 0,
+   "worst": 44
+  },
+  "at_least_five": {
+   "stops": [
+    38867,
+    30457,
+    22202,
+    20981,
+    21231
+   ],
+   "names": [
+    "Domlur Marriad Accomodation",
+    "JP Nagara 3rd Phase",
+    "KR Pura Extension",
+    "Maharani College",
+    "Town Hall"
+   ],
+   "reports": 55,
+   "days": 24,
+   "centres": 5,
+   "test": 0,
+   "worst": 44
+  }
+ },
+ {
+  "setting": "authenticated",
+  "eligible": 466,
+  "reachable": 352,
+  "unconstrained": {
+   "stops": [
+    23577,
+    22202,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "KR Pura Extension",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 47,
+   "days": 24,
+   "centres": 3,
+   "test": 2,
+   "worst": 42
+  },
+  "at_least_five": {
+   "stops": [
+    22202,
+    20967,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 44,
+   "days": 20,
+   "centres": 5,
+   "test": 2,
+   "worst": 36
+  }
+ },
+ {
+  "setting": "remove peak day",
+  "eligible": 443,
+  "reachable": 306,
+  "unconstrained": {
+   "stops": [
+    23577,
+    22202,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "KR Pura Extension",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 44,
+   "days": 23,
+   "centres": 3,
+   "test": 5,
+   "worst": 38
+  },
+  "at_least_five": {
+   "stops": [
+    23577,
+    20673,
+    22202,
+    38026,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "Binny MIll",
+    "KR Pura Extension",
+    "MS Building",
+    "Town Hall"
+   ],
+   "reports": 40,
+   "days": 22,
+   "centres": 5,
+   "test": 4,
+   "worst": 33
+  }
+ },
+ {
+  "setting": "remove three peak days",
+  "eligible": 351,
+  "reachable": 214,
+  "unconstrained": {
+   "stops": [
+    22744,
+    23577,
+    35768,
+    22202,
+    20981
+   ],
+   "names": [
+    "Ananda Ashrama (BGT Rd)",
+    "Bilekahalli",
+    "Central Silk Board",
+    "KR Pura Extension",
+    "Maharani College"
+   ],
+   "reports": 34,
+   "days": 19,
+   "centres": 2,
+   "test": 6,
+   "worst": 23
+  },
+  "at_least_five": {
+   "stops": [
+    22744,
+    23577,
+    20806,
+    22202,
+    20981
+   ],
+   "names": [
+    "Ananda Ashrama (BGT Rd)",
+    "Bilekahalli",
+    "Halasuru",
+    "KR Pura Extension",
+    "Maharani College"
+   ],
+   "reports": 29,
+   "days": 20,
+   "centres": 5,
+   "test": 6,
+   "worst": 24
+  }
+ },
+ {
+  "setting": "same 100m grid and day",
+  "eligible": 486,
+  "reachable": 328,
+  "unconstrained": {
+   "stops": [
+    23577,
+    22202,
+    38026,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "KR Pura Extension",
+    "MS Building",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 44,
+   "days": 24,
+   "centres": 3,
+   "test": 5,
+   "worst": 38
+  },
+  "at_least_five": {
+   "stops": [
+    23577,
+    22202,
+    20967,
+    28104,
+    21232
+   ],
+   "names": [
+    "Bilekahalli",
+    "KR Pura Extension",
+    "Lalbagh Main Gate",
+    "Sagar Hospital",
+    "Town Hall"
+   ],
+   "reports": 40,
+   "days": 22,
+   "centres": 5,
+   "test": 4,
+   "worst": 34
+  }
+ }
+]

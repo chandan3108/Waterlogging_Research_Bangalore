@@ -1,0 +1,54 @@
+from core import *
+import json
+
+
+def read(f):
+    return json.loads((ROOT / f).read_text())
+
+
+z = read("results/panel.json")
+a = read("results/plans.json")
+stops = [22202, 20967, 38026, 28104, 21232]
+z["plans"] = {
+    "max": [22202, 23577, 38026, 28104, 21232],
+    "floor5": stops,
+    "secure": [22202, 20967, 38026, 20673, 21232],
+}
+for k, ids in z["plans"].items():
+    assert set(ids) == set(
+        (a[k] if k != "secure" else read("results/survival.json")["4"])["stops"]
+    )
+foot = read("results/walk_plans.json")
+z["plans"]["revised"] = [22202, 20967, 30456, 35396, 21232]
+z["plans"]["alternative"] = [22202, 20967, 38026, 35396, 21232]
+assert set(foot["revised"]) == set(z["plans"]["revised"])
+z["walk"] = foot["matrix"]
+z["stops"] = [s for s in z["stops"] if any(s["id"] in q for q in z["plans"].values())]
+z["wards"] = read("data/wards.json")
+z["sweep"] = pd.read_csv(ROOT / "results/sweep.csv").query("k==5").to_dict("records")
+z["east"] = []
+for j in [23705, 23706, 29634]:
+    i = S.index[S.id == j][0]
+    z["east"].append(
+        dict(
+            name=S.name[i],
+            id=j,
+            xy=[S.lat[i], S.lon[i]],
+            r=np.flatnonzero(DR[i] <= 250).tolist(),
+        )
+    )
+z["fixed"] = pd.read_csv(ROOT / "results/fixed.csv").to_dict("records")
+assert set(z["plans"]["secure"]) == set(
+    map(
+        int,
+        pd.read_csv(ROOT / "results/extra.csv")
+        .query("r==250 and h==500 and k==5")
+        .iloc[0]
+        .ids.split(),
+    )
+)
+z.pop("days")
+template = (ROOT / "src/visual.html").read_text()
+(ROOT / "docs/index.html").write_text(
+    template.replace("__DATA__", json.dumps(z, separators=(",", ":"), ensure_ascii=False))
+)
