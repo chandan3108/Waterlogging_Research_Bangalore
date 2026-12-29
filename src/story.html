@@ -414,6 +414,12 @@
         }
       }
 
+      #demo:not(.start) .context {
+        display: none;
+      }
+      .context strong {
+        color: var(--green);
+      }
       #demo.start .layout {
         display: block;
         max-width: 810px;
@@ -608,6 +614,26 @@
             <div class="progress" id="progress"></div>
             <h2 id="title"></h2>
             <p id="story"></p>
+            <div class="context">
+              <p>
+                <strong>Where would you look?</strong> We found 458 reports of
+                water collecting on Bengaluru streets. Each report marks a place
+                someone flagged in the past. Several reports can point to the
+                same street.
+              </p>
+              <p>
+                <strong>Why focus on clinics?</strong> A flooded crossing can
+                turn a short walk to a public clinic into a long detour. Your
+                team wants to check the paths patients use, even in areas with
+                fewer reports.
+              </p>
+              <p>
+                <strong>What if time runs out?</strong> Suppose three clinics
+                are near the same stop. If you miss that visit, you might miss
+                the chance to check the streets around all three. That’s the
+                risk we wanted to test.
+              </p>
+            </div>
             <p id="question"></p>
           </div>
           <div class="score" id="board"></div>
@@ -811,20 +837,20 @@
       const steps = [
         [
           "Which streets should we check first?",
-          "Imagine walking to a clinic in Bengaluru after heavy rain. The street is under water. A five-minute walk turns into a long detour.",
-          "We found 458 reports of water collecting on Bengaluru streets. Imagine your team can inspect just five areas. Which five would let you investigate the most reports and still check routes to clinics if one visit falls through?",
-          "Start at Lalbagh →",
+          "Imagine you’re planning a day of street inspections in Bengaluru before the next heavy rain. Your team has time to visit just five areas to check where water tends to collect and which footpaths could get blocked.",
+          "Can we choose five stops near as many past reports as possible while keeping at least four clinics close to the team if any one visit is cancelled?",
+          "See how one visit works →",
         ],
         [
           "Start at Lalbagh Main Gate",
-          "Each inspection starts at a bus stop because it’s easy to find. The team checks nearby streets for places where rainwater collects and looks at the paths people use to reach public clinics.",
-          "At Lalbagh Main Gate, we counted two things. Reports tell us where to look. Clinics tell us why those streets matter.",
+          "We used bus stops as easy-to-find meeting points. Imagine standing at the Lalbagh Main Gate stop. Which reported trouble spots and clinic paths could your team check from here?",
+          "We drew two circles around the stop. The smaller one counts past reports. The larger one counts clinics that look close enough to walk to. Later, you’ll see where this shortcut goes wrong.",
           "See the five stops →",
         ],
         [
           "Which visit matters most?",
-          "Our program chose five stops near 41 reports and seven clinics. We asked it to keep at least four clinics nearby even if we missed a visit. So far, “nearby” means within 500 m in a straight line.",
-          "Time runs out. Which stop would cost us the most clinics if we skipped it? Tap a row to try.",
+          "We repeated that count across Bengaluru. Our program picked five stops with 41 reports and seven clinics nearby. Each row shows what one visit adds. We’re still measuring 500 m in a straight line.",
+          "Which visit would you least want to miss if your priority was checking streets near clinics? Tap a row to see what happens.",
           "Skip Lalbagh →",
         ],
         [
@@ -954,7 +980,7 @@
             ? "Three depend on this one visit."
             : "Lalbagh has three clinics, more than any other stop. Try skipping it to test the hardest case.");
         get("next").hidden = false;
-        get("next").scrollIntoView({block:"nearest"});
+        get("next").scrollIntoView({ block: "nearest" });
       };
       function show() {
         const research = location.hash === "#research";
