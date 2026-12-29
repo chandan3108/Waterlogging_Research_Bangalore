@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>One Stop Short · Bengaluru</title>
+    <meta
+      name="description"
+      content="What happens if a waterlogging inspection team in Bengaluru misses one stop? Try the Lalbagh example in four steps."
+    />
+    <link rel="icon" href="data:," />
+    <style>
+      @font-face {
+        font-family: Jersey;
+        src: url(fonts/Jersey10.ttf);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --navy: #132e49;
+        --blue: #185878;
+        --cream: #fffbee;
+        --sun: #ffcc50;
+        --green: #006554;
+        --ink: 3px solid var(--navy);
+      }
+      body {
+        margin: 0;
+        background: #e2f4f1;
+        color: var(--navy);
+        font:
+          17px/1.48 system-ui,
+          sans-serif;
+      }
+      body:after {
+        content: "";
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        background: radial-gradient(#afbfc450 1px, transparent 1px) 0 0/8px 8px;
+      }
+      main {
+        width: min(960px, 94%);
+        margin: 0 auto;
+      }
+      header,
+      nav,
+      .buttons,
+      footer,
+      .heading,
+      .scoreline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      header {
+        padding: 20px 0 16px;
+      }
+      h1,
+      h2,
+      h3,
+      button,
+      nav a,
+      .pixel,
+      .scoreline b,
+      .primary {
+        font:
+          normal 30px/1 Jersey,
+          monospace;
+        margin: 0;
+        letter-spacing: 0.01em;
+      }
+      h1 {
+        font-size: clamp(34px, 5vw, 56px);
+      }
+      h2 {
+        font-size: clamp(32px, 4vw, 44px);
+        line-height: 0.96;
+      }
+      a {
+        color: #095873;
+        text-underline-offset: 3px;
+        font-weight: 650;
+      }
+      a:hover {
+        color: #91360d;
+      }
+      nav {
+        gap: 0;
+        border: var(--ink);
+        box-shadow: 0 3px var(--navy);
+        background: var(--cream);
+      }
+      nav a {
+        padding: 7px 18px;
+        color: inherit;
+        text-decoration: none;
+        font-size: 25px;
+      }
+      nav a + a {
+        border-left: var(--ink);
+      }
+      nav a[aria-current] {
+        background: var(--navy);
+        color: white;
+      }
+      .frame {
+        border: var(--ink);
+        background: var(--cream);
+        box-shadow: 0 5px var(--navy);
+      }
+      .banner {
+        position: relative;
+        border-bottom: var(--ink);
+        overflow: hidden;
+      }
+      .banner img {
+        width: 100%;
+        display: block;
+        aspect-ratio: 4.4;
+        object-fit: cover;
+        object-position: center 67%;
+        image-rendering: pixelated;
+      }
+      .banner span,
+      .label {
+        font:
+          700 13px/1.3 ui-monospace,
+          monospace;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+      .banner span {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        padding: 5px 10px;
+        border: 2px solid var(--navy);
+        background: var(--cream);
+      }
+      .water {
+        position: absolute;
+        bottom: 6%;
+        left: 14%;
+        width: 26px;
+        height: 3px;
+        background: white;
+        box-shadow:
+          45px -8px white,
+          268px -4px white,
+          392px 3px white,
+          590px -8px white,
+          648px -2px white;
+        animation: drift 3s steps(6) infinite alternate;
+      }
+      @keyframes drift {
+        from {
+          transform: translateX(-9px);
+          opacity: 0.3;
+        }
+        to {
+          transform: translateX(12px);
+          opacity: 0.95;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .water {
+          animation: none;
+        }
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 1.42fr 1fr;
+        align-items: center;
+        gap: 28px;
+        padding: 27px 32px 20px;
+      }
+      .label {
+        color: var(--green);
+      }
+      p {
+        margin: 10px 0 0;
+      }
+      .progress {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 14px;
+      }
+      .progress i {
+        width: 22px;
+        height: 9px;
+        background: #c3d8d7;
+      }
+      .progress i.on {
+        background: #087b70;
+      }
+      .progress span {
+        margin-right: 7px;
+      }
+      .score {
+        background: #d9f1eb;
+        border: 2px solid var(--navy);
+        padding: 16px 18px;
+        box-shadow: 4px 4px #b5d4ca;
+      }
+      .scoreline b {
+        font-size: 34px;
+      }
+      .scoreline {
+        font-size: 15px;
+        font-weight: 650;
+      }
+      #icons {
+        display: flex;
+        gap: 6px;
+        margin: 8px 0 12px;
+      }
+      svg {
+        max-width: 40px;
+        min-width: 0;
+        flex: 1;
+      }
+      #status {
+        font-size: 15px;
+        font-weight: 650;
+        color: var(--green);
+        padding-bottom: 12px;
+        border-bottom: 2px dashed #92b8b1;
+        margin-bottom: 7px;
+      }
+      #status.fail {
+        color: #9d3214;
+      }
+      .buttons {
+        padding: 4px 32px 26px;
+        justify-content: flex-start;
+      }
+      button,
+      .primary {
+        cursor: pointer;
+        background: var(--sun);
+        border: var(--ink);
+        padding: 10px 18px;
+        color: var(--navy);
+        box-shadow: 0 4px var(--navy);
+        text-decoration: none;
+        font-size: 26px;
+        display: inline-block;
+      }
+      button:hover,
+      .primary:hover {
+        background: #ffdf86;
+        color: var(--navy);
+      }
+      button:active {
+        box-shadow: none;
+        transform: translateY(4px);
+      }
+      #prev {
+        background: white;
+      }
+      #payoff {
+        margin: 0 clamp(18px, 3vw, 32px) 16px;
+        border-left: 5px solid var(--sun);
+        padding-left: 12px;
+      }
+      #again {
+        background: none;
+        border: none;
+        box-shadow: none;
+        text-decoration: underline;
+        font: 600 15px system-ui;
+        padding: 5px;
+      }
+      .buttons {
+        flex-wrap: wrap;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 4px solid #ac4e18;
+        outline-offset: 4px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      footer {
+        font-size: 14px;
+        padding: 24px 0 30px;
+        flex-wrap: wrap;
+      }
+      footer a {
+        white-space: nowrap;
+      }
+      article {
+        padding: 30px 36px;
+      }
+      article h3 {
+        font-size: 32px;
+        margin-top: 30px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 16px;
+        margin: 14px 0;
+      }
+      td,
+      th {
+        padding: 10px 8px;
+        text-align: center;
+        border-bottom: 1px solid #b5cac5;
+      }
+      th {
+        background: #d9f1eb;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      tr:last-child td {
+        font-weight: bold;
+        color: var(--green);
+      }
+      li {
+        margin: 0.5em 0;
+      }
+      ul {
+        padding-left: 1.2em;
+      }
+      details {
+        border-top: 2px dashed #b5cac5;
+        padding-top: 12px;
+        margin-top: 18px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      @media (max-width: 760px) {
+        body {
+          font-size: 16px;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+          padding: 18px;
+          gap: 15px;
+        }
+        .buttons {
+          padding: 1px 18px 21px;
+          gap: 9px;
+        }
+        button,
+        .primary {
+          padding: 9px 11px;
+          font-size: 23px;
+        }
+        .banner img {
+          aspect-ratio: 3;
+          object-position: center;
+        }
+        .banner span {
+          font-size: 10px;
+          padding: 2px 6px;
+          top: 6px;
+          left: 6px;
+        }
+        header {
+          padding: 13px 0;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        nav a {
+          font-size: 21px;
+          padding: 6px 9px;
+        }
+        .score {
+          padding: 10px 13px;
+        }
+        .scoreline b {
+          font-size: 29px;
+        }
+        #icons {
+          margin: 4px 0 6px;
+        }
+        svg {
+          max-width: 31px;
+        }
+        #status {
+          padding-bottom: 6px;
+          margin-bottom: 4px;
+        }
+        .progress {
+          margin-bottom: 10px;
+        }
+        article {
+          padding: 20px 15px;
+        }
+        .heading {
+          align-items: start;
+          flex-direction: column;
+        }
+        td,
+        th {
+          padding: 8px 3px;
+          font-size: 14px;
+        }
+        footer {
+          padding: 18px 0;
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>One Stop Short</h1>
+        <nav aria-label="Sections">
+          <a href="#demo" id="play">Demo</a
+          ><a href="#research" id="read">Research</a>
+        </nav>
+      </header>
+      <section class="frame" id="demo">
+        <div class="banner">
+          <img
+            src="monsoon.png"
+            alt="Pixel illustration of a Bengaluru bus shelter and a clinic reflected in rainwater"
+          />
+          <div class="water"></div>
+          <span>Bengaluru • India</span>
+        </div>
+        <div class="layout" aria-live="polite" aria-atomic="true">
+          <div>
+            <div class="progress" id="progress"></div>
+            <h2 id="title"></h2>
+            <p id="story"></p>
+          </div>
+          <div class="score">
+            <div class="scoreline">
+              Clinics within 500 m <b id="clinics"></b>
+            </div>
+            <div id="icons" aria-hidden="true"></div>
+            <div id="status"></div>
+            <div class="scoreline">
+              Reports within 250 m <b id="reports"></b>
+            </div>
+          </div>
+        </div>
+        <p id="payoff" hidden>
+          <strong>With all five visits</strong>, the original plan covers 41
+          reports and the revised plan covers 39. If any one stop is missed, the
+          revised plan still keeps at least four clinics within a 500 m walk.
+        </p>
+        <div class="buttons">
+          <button id="prev" hidden>Back</button><button id="next"></button
+          ><button id="again" hidden>Restart</button>
+        </div>
+      </section>
+      <article class="frame" id="research" hidden>
+        <div class="heading">
+          <h2>What did the study find?</h2>
+          <a
+            class="primary"
+            href="https://github.com/chandan3108/Flood_Management_research/blob/main/One-Stop-Short.pdf"
+            >Read the paper ↗</a
+          >
+        </div>
+        <p>
+          A team can inspect five places. Which five put it near the most past
+          waterlogging reports while keeping at least four public clinics within
+          walking distance if any one visit falls through?
+        </p>
+        <h3>Two stops changed the result</h3>
+        <p>
+          We used 458 reports from Bengaluru, 8,539 bus stops as possible
+          meeting points and 247 clinic locations. We counted each report within
+          250 m of a selected stop once. The team needed at least five clinics
+          within 500 m initially and four after a missed visit.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Plan</th>
+              <th>Reports<br />all 5 visits</th>
+              <th>Clinics left<br />straight line</th>
+              <th>Clinics left<br />walking</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Reports only</td>
+              <td>49</td>
+              <td>2</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td>Five clinics</td>
+              <td>46</td>
+              <td>2</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>Binny Mill</td>
+              <td>41</td>
+              <td>4</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <td>Vinayaka Talkies</td>
+              <td>41</td>
+              <td>4</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <td>Revised</td>
+              <td>39</td>
+              <td>4</td>
+              <td>4</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          For each plan we skipped each stop in turn. The clinic columns show
+          the lowest count across those five tests. The report column includes
+          all five stops. That’s why the demo shows 35 reports when you skip
+          Lalbagh in the revised plan and the table shows 39.
+        </p>
+        <h3>Why the circles were misleading</h3>
+        <p>
+          From Binny Mill to the Chamarajapet clinic, 485 m in a straight line
+          became 668 m on foot. Near MS Building, another link grew from 206 m
+          to 637 m. Both exceeded the limit. The second clinic’s directory label
+          is unverified.
+        </p>
+        <p>
+          We tested all
+          <a
+            href="https://github.com/chandan3108/Flood_Management_research/blob/main/results/shortlist.csv"
+            >792 five-stop combinations</a
+          >
+          among the 12 stops with routes. Eight met both walking targets. Two
+          tied for the highest report count. Replacing MS Building and Binny
+          Mill with JP Nagara 15th Cross and Vinayaka Talkies brought the
+          minimum back to four. The original and revised plans share 32 reports.
+          Nine dropped out and seven came in.
+        </p>
+        <h3>What remains uncertain</h3>
+        <p>
+          The original plan came within 250 m of three municipal vulnerability
+          points, compared with a median of one for 10,000 random plans. Its
+          wards recorded 91 later water-stagnation complaints, close to the
+          random median of 93. That gives little evidence for predicting future
+          flooding.
+        </p>
+        <p>
+          This is a planning exercise. Routes describe ordinary conditions. No
+          field visits confirmed entrances or safe passage during a flood. The
+          revised plan was chosen after seeing the routes and has only been
+          tested within the shortlist.
+        </p>
+        <h3>Paper and data sources</h3>
+        <p>
+          <a
+            href="https://github.com/chandan3108/Flood_Management_research/blob/main/One-Stop-Short.pdf"
+            >One Stop Short · five-page PDF</a
+          >
+          by Chandan N., PES University. See page 5, Table V for the walking
+          comparison.
+        </p>
+        <ul>
+          <li>
+            <a
+              href="https://github.com/daksh1706/namma_flow/tree/03a92f06af0fcc073cca936f9d5afa7efc0043c7"
+              >ASTraM traffic reports</a
+            >
+            · November 2023 to April 2024
+          </li>
+          <li>
+            <a
+              href="https://github.com/bengawalk/gtfs-blr/tree/7dd6232b578a855e48f67afcf73e6c144f8e37ff/bmtc"
+              >BMTC stops</a
+            >
+            and
+            <a
+              href="https://data.opencity.in/dataset/bengaluru-urban-public-health-centres"
+              >public health centres</a
+            >
+          </li>
+          <li>
+            BBMP via OpenCity ·
+            <a
+              href="https://data.opencity.in/dataset/flooding-locations-in-bengaluru-urban"
+              >flood locations</a
+            >,
+            <a href="https://data.opencity.in/dataset/bbmp-grievances-data"
+              >complaints</a
+            >
+            and
+            <a href="https://data.opencity.in/dataset/bbmp-ward-information"
+              >wards</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://bhuvan-app1.nrsc.gov.in/disaster/usrtasks/flood/flood.php?uname=empty"
+              >NRSC Bhuvan terrain</a
+            >
+            and
+            <a href="https://routing.openstreetmap.de/about.html"
+              >OSRM walking routes</a
+            >
+            · ©
+            <a href="https://www.openstreetmap.org/copyright"
+              >OpenStreetMap contributors</a
+            >, ODbL
+          </li>
+          <li>
+            <a
+              href="https://github.com/chandan3108/Flood_Management_research/tree/main/data"
+              >Data preparation and exact source versions</a
+            >
+          </li>
+        </ul>
+        <a href="#demo">← Return to the demo</a>
+      </article>
+      <footer>
+        <a href="map.html">Explore all five plans on the map →</a
+        ><span>Chandan N. · PES University</span>
+      </footer>
+    </main>
+    <script>
+      const counts = __COUNTS__;
+      const steps = [
+        [
+          "Plan five inspections",
+          "Your team picks five bus stops to inspect nearby streets. The goal is to cover as many past reports of waterlogging as possible. If you miss one stop, will at least four clinics still be within 500 m of the others?",
+          "Skip Lalbagh Main Gate →",
+        ],
+        [
+          "One visit falls through",
+          "Three clinics were close only to Lalbagh. That leaves four within 500 m of the other stops, measured in a straight line. But streets rarely go straight. What if you have to walk?",
+          "Check the walking routes →",
+        ],
+        [
+          "Two walks are too long",
+          "From Binny Mill, a 485 m straight line becomes a 668 m walk. From MS Building, another clinic is a 637 m walk away. Both exceed 500 m. Can you do better with the same four visits?",
+          "Change two stops →",
+        ],
+        [
+          "Four clinics are back in reach",
+          "With Lalbagh still skipped, swap Binny Mill and MS Building for Vinayaka Talkies and JP Nagara 15th Cross. You gain two nearby clinics. The number of past reports near the remaining stops falls from 37 to 35.",
+          "See the research →",
+        ],
+      ];
+      const get = (id) => document.getElementById(id);
+      let step = 0;
+      function draw() {
+        const [reports, clinics] = counts[step];
+        const [title, story, action] = steps[step];
+        get("title").textContent = title;
+        get("story").textContent = story;
+        get("next").textContent = action;
+        get("prev").hidden = step === 0;
+        get("payoff").hidden = get("again").hidden = step !== 3;
+        get("progress").innerHTML =
+          '<span class="label">Step ' +
+          (step + 1) +
+          " of 4</span>" +
+          steps
+            .map((_, i) => '<i class="' + (i <= step ? "on" : "") + '"></i>')
+            .join("");
+        get("reports").textContent = reports;
+        get("clinics").textContent = clinics;
+        get("icons").innerHTML = Array.from(
+          { length: 7 },
+          (_, i) =>
+            '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" style="opacity:' +
+            (i < clinics ? 1 : 0.19) +
+            '"><path fill="#132e49" d="M1 15V5H3V2H5V1H11V2H13V5H15V15Z"/><path fill="#fffdf2" d="M2 14V6H4V3H5V2H11V3H12V6H14V14Z"/><path fill="#d84237" d="M7 3H9V5H11V7H9V9H7V7H5V5H7Z"/><path fill="#225675" d="M6 15V10H10V15ZM3 9H5V12H3ZM11 9H13V12H11Z"/></svg>',
+        ).join("");
+        get("status").textContent = [
+          "5 visits · Straight line",
+          "4 visits · Straight line",
+          "4 visits · Walking · 2 short of goal",
+          "4 visits · Walking · Goal met",
+        ][step];
+        get("status").className = step === 2 ? "fail" : "";
+      }
+      function show() {
+        const research = location.hash === "#research";
+        get("demo").hidden = research;
+        get("research").hidden = !research;
+        get("play").removeAttribute("aria-current");
+        get("read").removeAttribute("aria-current");
+        get(research ? "read" : "play").setAttribute("aria-current", "page");
+        window.scrollTo(0, 0);
+      }
+      get("next").onclick = () => {
+        if (step === 3) {
+          location.hash = "research";
+          return;
+        }
+        step++;
+        draw();
+      };
+      get("prev").onclick = () => {
+        if (step > 0) step--;
+        draw();
+      };
+      get("again").onclick = () => {
+        step = 0;
+        draw();
+        window.scrollTo(0, 0);
+      };
+      window.onhashchange = show;
+      draw();
+      show();
+    </script>
+  </body>
+</html>

@@ -2,7 +2,7 @@
 
 **Planning waterlogging inspections in Bengaluru**
 
-[Read the paper (PDF)](One-Stop-Short.pdf) · [Try the interactive map](https://chandan3108.github.io/Flood_Management_research/) · [Data sources](data/README.md)
+[Read the paper (PDF)](One-Stop-Short.pdf) · [Try the demo](https://chandan3108.github.io/Flood_Management_research/) · [Data sources](data/README.md)
 
 Suppose a team has time to inspect five places in Bengaluru after heavy rain. If it misses one visit, how many public clinics will still be within a 500 m walk of the other four stops?
 
@@ -23,17 +23,18 @@ The revised plan is one of two tied choices within that shortlist. The study use
 
 ## Try the Lalbagh example
 
-1. [Open the demo](https://chandan3108.github.io/Flood_Management_research/). Keep **Binny Mill** and **Straight line** selected.
-2. Click **Lalbagh Main Gate** in the visit list to skip it. Four clinics remain nearby.
-3. Choose **Mapped walk**. The same four stops now reach two clinics.
-4. Choose **Revised plan**. With Lalbagh still skipped, four clinics are back within walking distance. Click **Restore all** to see the full plan.
+1. [Start the walkthrough](https://chandan3108.github.io/Flood_Management_research/) and skip Lalbagh Main Gate.
+2. Check the walking routes. The number of nearby clinics drops from four to two.
+3. Change two stops. Four clinics are back within walking distance, even with Lalbagh skipped.
+
+The [Research tab](https://chandan3108.github.io/Flood_Management_research/#research) explains the counts and links to the paper and data. To choose your own missed stop, [open the map](https://chandan3108.github.io/Flood_Management_research/map.html).
 
 ## Repository guide
 
 | Path | Contents |
 | --- | --- |
 | [One-Stop-Short.pdf](One-Stop-Short.pdf) | Five-page paper. Table V compares the plans on page 5. |
-| [docs/](docs/) | GitHub Pages serves the self-contained map from `index.html`. The empty `.nojekyll` file skips site generation. |
+| [docs/](docs/) | GitHub Pages serves the walkthrough and research tab from `index.html` and the interactive map from `map.html`. The scenery is in `monsoon.png`. The `fonts/` folder contains Jersey 10 and its license. `.nojekyll` skips site generation. |
 | [paper/](paper/) | LaTeX manuscript and the three figures showing the stop swap, monthly tests and walking distances. |
 | [data/](data/) | Study inputs, source links, checksums and notes on how the records were processed. |
 | [src/](src/) | Python model, checks, figure generation and the HTML template. The folder guide explains each script. |

@@ -25,7 +25,6 @@ assert set(foot["revised"]) == set(z["plans"]["revised"])
 z["walk"] = foot["matrix"]
 z["stops"] = [s for s in z["stops"] if any(s["id"] in q for q in z["plans"].values())]
 z["wards"] = read("data/wards.json")
-z["sweep"] = pd.read_csv(ROOT / "results/sweep.csv").query("k==5").to_dict("records")
 z["east"] = []
 for j in [23705, 23706, 29634]:
     i = S.index[S.id == j][0]
@@ -37,7 +36,6 @@ for j in [23705, 23706, 29634]:
             r=np.flatnonzero(DR[i] <= 250).tolist(),
         )
     )
-z["fixed"] = pd.read_csv(ROOT / "results/fixed.csv").to_dict("records")
 assert set(z["plans"]["secure"]) == set(
     map(
         int,
@@ -49,6 +47,34 @@ assert set(z["plans"]["secure"]) == set(
 )
 z.pop("days")
 template = (ROOT / "src/visual.html").read_text()
-(ROOT / "docs/index.html").write_text(
-    template.replace("__DATA__", json.dumps(z, separators=(",", ":"), ensure_ascii=False))
+(ROOT / "docs/map.html").write_text(
+    template.replace(
+        "__DATA__", json.dumps(z, separators=(",", ":"), ensure_ascii=False)
+    )
 )
+
+
+# Use the same catchments and routes as the interactive map.
+def totals(plan, skip, walking):
+    ids = set(z["plans"][plan]) - {skip}
+    active = [s for s in z["stops"] if s["id"] in ids]
+    reports = {r for s in active for r in s["r"]}
+    clinics = (
+        {h["clinic"] for i in ids for h in z["walk"][str(i)]}
+        if walking
+        else {h for s in active for h in s["h"]}
+    )
+    return [len(reports), len(clinics)]
+
+
+story = [
+    totals("secure", None, False),
+    totals("secure", 20967, False),
+    totals("secure", 20967, True),
+    totals("revised", 20967, True),
+]
+assert story == [[41, 7], [37, 4], [37, 2], [35, 4]]
+for key, expected in [("secure", 2), ("revised", 4)]:
+    assert min(totals(key, i, True)[1] for i in z["plans"][key]) == expected
+page = (ROOT / "src/story.html").read_text()
+(ROOT / "docs/index.html").write_text(page.replace("__COUNTS__", json.dumps(story)))
