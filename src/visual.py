@@ -76,5 +76,30 @@ story = [
 assert story == [[41, 7], [37, 4], [37, 2], [35, 4]]
 for key, expected in [("secure", 2), ("revised", 4)]:
     assert min(totals(key, i, True)[1] for i in z["plans"][key]) == expected
+
+
+# These two plans have no shared reports or clinics between their own stops.
+# Verify this before showing per-stop sums in the walkthrough.
+def visit_rows(key):
+    rows = []
+    for stop_id in z["plans"][key]:
+        stop = next(s for s in z["stops"] if s["id"] == stop_id)
+        rows.append(
+            [
+                stop["name"].replace("MIll", "Mill"),
+                len(stop["r"]),
+                len(stop["h"]),
+                len(z["walk"][str(stop_id)]),
+            ]
+        )
+    for walking in [False, True]:
+        assert [sum(row[i] for row in rows) for i in (1, 2 + walking)] == totals(
+            key, None, walking
+        )
+    return rows
+
+
+plans = [visit_rows(key) for key in ("secure", "revised")]
+assert plans[0][1] == plans[1][1] == ["Lalbagh Main Gate", 4, 3, 3]
 page = (ROOT / "src/story.html").read_text()
-(ROOT / "docs/index.html").write_text(page.replace("__COUNTS__", json.dumps(story)))
+(ROOT / "docs/index.html").write_text(page.replace("__PLANS__", json.dumps(plans)))

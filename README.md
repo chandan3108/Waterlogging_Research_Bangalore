@@ -23,9 +23,9 @@ The revised plan is one of two tied choices within that shortlist. The study use
 
 ## Try the Lalbagh example
 
-1. [Start the walkthrough](https://chandan3108.github.io/Flood_Management_research/) and skip Lalbagh Main Gate.
-2. Check the walking routes. The number of nearby clinics drops from four to two.
-3. Change two stops. Four clinics are back within walking distance, even with Lalbagh skipped.
+1. [Start the walkthrough](https://chandan3108.github.io/Flood_Management_research/) to see why the team checks streets near clinics and how one stop is counted.
+2. Pick the visit you think would cost the team the most nearby clinics. Try a different guess or continue with Lalbagh.
+3. Measure the walks, then swap two stops. See how many clinics remain nearby and what happens to the report count.
 
 The [Research tab](https://chandan3108.github.io/Flood_Management_research/#research) explains the counts and links to the paper and data. To choose your own missed stop, [open the map](https://chandan3108.github.io/Flood_Management_research/map.html).
 

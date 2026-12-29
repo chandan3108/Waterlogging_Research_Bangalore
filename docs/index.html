@@ -6,7 +6,7 @@
     <title>One Stop Short · Bengaluru</title>
     <meta
       name="description"
-      content="What happens if a waterlogging inspection team in Bengaluru misses one stop? Try the Lalbagh example in four steps."
+      content="What happens if a waterlogging inspection team in Bengaluru misses one stop? Try the Lalbagh example."
     />
     <link rel="icon" href="data:," />
     <style>
@@ -413,6 +413,176 @@
           gap: 6px;
         }
       }
+
+      #demo.start .layout {
+        display: block;
+        max-width: 810px;
+        margin: auto;
+      }
+      #demo.start .buttons {
+        max-width: 810px;
+        margin: auto;
+      }
+      #demo.start h2 {
+        line-height: 1.03;
+      }
+      #demo.start #question {
+        border-left: 5px solid var(--sun);
+        padding-left: 14px;
+        font-size: 1.08em;
+        margin-top: 18px;
+      }
+      #question {
+        font-weight: 650;
+      }
+      #demo:not(.start) .banner img {
+        aspect-ratio: 6;
+        object-position: 50% 70%;
+      }
+      .score {
+        padding: 14px;
+      }
+      #demo .layout:not(.opening) {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+      #demo .layout.opening {
+        padding-bottom: 17px;
+      }
+      #board {
+        font-size: 15px;
+      }
+      #board .row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 59px 52px;
+        gap: 5px;
+        align-items: center;
+        min-height: 38px;
+        border-bottom: 1px solid #9abeb5;
+        line-height: 1.2;
+        padding: 5px 3px;
+      }
+      #board .row > :not(:first-child) {
+        text-align: center;
+      }
+      #board .head {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--green);
+        min-height: 24px;
+      }
+      #board .sum {
+        font-weight: bold;
+        border: 0;
+        padding-top: 10px;
+      }
+      #board button {
+        font: inherit;
+        font-weight: 650;
+        background: #fffbee;
+        color: inherit;
+        box-shadow: 0 2px var(--navy);
+        margin: 6px 0;
+        width: 100%;
+        border: 2px solid;
+        text-align: left;
+        padding: 8px 4px;
+        min-height: 42px;
+      }
+      #board button:hover,
+      #board button[aria-pressed="true"] {
+        background: var(--sun);
+      }
+      #board .gone {
+        color: #724531;
+        background: #f8e2d0;
+      }
+      .gone span:first-child {
+        text-decoration: line-through;
+      }
+      #board .changed {
+        background: #fff0b5;
+      }
+      #board .tagline {
+        font-weight: 700;
+        color: var(--green);
+        margin-bottom: 5px;
+      }
+      #board .note {
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      #board .note strong {
+        color: #863312;
+      }
+      #board .metric {
+        margin-top: 10px;
+        border-top: 1px dashed #81b3a9;
+        padding-top: 8px;
+      }
+      #board .pixel {
+        font-size: 27px;
+      }
+      #board .track {
+        background: #bad8d3;
+        margin: 5px 0 12px;
+        height: 13px;
+        position: relative;
+      }
+      .track i {
+        background: #08796e;
+        display: block;
+        height: 100%;
+      }
+      .track:after {
+        content: "";
+        position: absolute;
+        left: 71.43%;
+        top: -4px;
+        bottom: -4px;
+        width: 3px;
+        background: #142f49;
+      }
+      #board .track.over i {
+        background: #b6492c;
+      }
+      #icons {
+        max-width: 145px;
+      }
+      #demo .progress i {
+        width: 17px;
+      }
+      @media (max-width: 760px) {
+        #demo .layout:not(.opening) {
+          grid-template-columns: 1fr;
+          gap: 13px;
+        }
+        #demo:not(.start) .banner {
+          display: none;
+        }
+        #board .row {
+          min-height: 32px;
+          font-size: 14px;
+        }
+        #board .head {
+          font-size: 12px;
+        }
+        .score {
+          padding: 10px;
+        }
+        #board .row {
+          grid-template-columns: minmax(0, 1fr) 54px 48px;
+        }
+        .buttons {
+          gap: 8px;
+        }
+        #demo .buttons button {
+          font-size: 22px;
+        }
+        #demo.start #question {
+          font-size: 1em;
+        }
+      }
     </style>
   </head>
   <body>
@@ -438,23 +608,11 @@
             <div class="progress" id="progress"></div>
             <h2 id="title"></h2>
             <p id="story"></p>
+            <p id="question"></p>
           </div>
-          <div class="score">
-            <div class="scoreline">
-              Clinics within 500 m <b id="clinics"></b>
-            </div>
-            <div id="icons" aria-hidden="true"></div>
-            <div id="status"></div>
-            <div class="scoreline">
-              Reports within 250 m <b id="reports"></b>
-            </div>
-          </div>
+          <div class="score" id="board"></div>
         </div>
-        <p id="payoff" hidden>
-          <strong>With all five visits</strong>, the original plan covers 41
-          reports and the revised plan covers 39. If any one stop is missed, the
-          revised plan still keeps at least four clinics within a 500 m walk.
-        </p>
+        <p id="payoff" role="status" hidden></p>
         <div class="buttons">
           <button id="prev" hidden>Back</button><button id="next"></button
           ><button id="again" hidden>Restart</button>
@@ -462,7 +620,7 @@
       </section>
       <article class="frame" id="research" hidden>
         <div class="heading">
-          <h2>What did the study find?</h2>
+          <h2>Would it work for any missed stop?</h2>
           <a
             class="primary"
             href="https://github.com/chandan3108/Flood_Management_research/blob/main/One-Stop-Short.pdf"
@@ -470,16 +628,30 @@
           >
         </div>
         <p>
-          A team can inspect five places. Which five put it near the most past
-          waterlogging reports while keeping at least four public clinics within
-          walking distance if any one visit falls through?
+          In the demo, missing Lalbagh leaves two clinics within walking
+          distance. Changing two meeting points brings that back to four. But
+          what if the team misses a different visit?
         </p>
-        <h3>Two stops changed the result</h3>
+        <h3>How we tested the plan</h3>
         <p>
-          We used 458 reports from Bengaluru, 8,539 bus stops as possible
-          meeting points and 247 clinic locations. We counted each report within
-          250 m of a selected stop once. The team needed at least five clinics
-          within 500 m initially and four after a missed visit.
+          We started with 458 waterlogging reports in Bengaluru, 8,539 bus stops
+          and 247 public clinic locations. Only 486 stops had a report within
+          250 m. A program chose five of those stops to include as many reports
+          as possible, counting each report once.
+        </p>
+        <p>
+          We added two rules. At least five clinics had to be nearby at the
+          start, and at least four had to remain nearby after
+          <strong>any one visit</strong> was lost. These were targets we chose
+          for the experiment. We first measured 500 m in a straight line, then
+          checked mapped walking routes for the shortlisted stops.
+        </p>
+        <h3>What the different plans achieved</h3>
+        <p>
+          The first plan only considers reports. The second also requires five
+          clinics at the start. Binny Mill and Vinayaka Talkies are two versions
+          of the plan that accounts for a missed visit. The last row uses the
+          revised walking plan.
         </p>
         <table>
           <thead>
@@ -633,63 +805,157 @@
       </footer>
     </main>
     <script>
-      const counts = [[41, 7], [37, 4], [37, 2], [35, 4]];
+      const plans = [[["KR Pura Extension", 12, 0, 0], ["Lalbagh Main Gate", 4, 3, 3], ["MS Building", 9, 1, 0], ["Binny Mill", 5, 2, 1], ["Town Hall", 11, 1, 1]], [["KR Pura Extension", 12, 0, 0], ["Lalbagh Main Gate", 4, 3, 3], ["JP Nagara 15th Cross", 7, 1, 1], ["Vinayaka Talkies", 5, 2, 2], ["Town Hall", 11, 1, 1]]];
+      const clinicIcon =
+        '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" ><path fill="#132e49" d="M1 15V5H3V2H5V1H11V2H13V5H15V15Z"/><path fill="#fffdf2" d="M2 14V6H4V3H5V2H11V3H12V6H14V14Z"/><path fill="#d84237" d="M7 3H9V5H11V7H9V9H7V7H5V5H7Z"/><path fill="#225675" d="M6 15V10H10V15ZM3 9H5V12H3ZM11 9H13V12H11Z"/></svg>';
       const steps = [
         [
-          "Plan five inspections",
-          "Your team picks five bus stops to inspect nearby streets. The goal is to cover as many past reports of waterlogging as possible. If you miss one stop, will at least four clinics still be within 500 m of the others?",
-          "Skip Lalbagh Main Gate →",
+          "Which streets should we check first?",
+          "Imagine walking to a clinic in Bengaluru after heavy rain. The street is under water. A five-minute walk turns into a long detour.",
+          "We found 458 reports of water collecting on Bengaluru streets. Imagine your team can inspect just five areas. Which five would let you investigate the most reports and still check routes to clinics if one visit falls through?",
+          "Start at Lalbagh →",
         ],
         [
-          "One visit falls through",
-          "Three clinics were close only to Lalbagh. That leaves four within 500 m of the other stops, measured in a straight line. But streets rarely go straight. What if you have to walk?",
-          "Check the walking routes →",
+          "Start at Lalbagh Main Gate",
+          "Each inspection starts at a bus stop because it’s easy to find. The team checks nearby streets for places where rainwater collects and looks at the paths people use to reach public clinics.",
+          "At Lalbagh Main Gate, we counted two things. Reports tell us where to look. Clinics tell us why those streets matter.",
+          "See the five stops →",
         ],
         [
-          "Two walks are too long",
-          "From Binny Mill, a 485 m straight line becomes a 668 m walk. From MS Building, another clinic is a 637 m walk away. Both exceed 500 m. Can you do better with the same four visits?",
-          "Change two stops →",
+          "Which visit matters most?",
+          "Our program chose five stops near 41 reports and seven clinics. We asked it to keep at least four clinics nearby even if we missed a visit. So far, “nearby” means within 500 m in a straight line.",
+          "Time runs out. Which stop would cost us the most clinics if we skipped it? Tap a row to try.",
+          "Skip Lalbagh →",
         ],
         [
-          "Four clinics are back in reach",
-          "With Lalbagh still skipped, swap Binny Mill and MS Building for Vinayaka Talkies and JP Nagara 15th Cross. You gain two nearby clinics. The number of past reports near the remaining stops falls from 37 to 35.",
-          "See the research →",
+          "Seven clinics become four",
+          "Without Lalbagh, the team loses the three clinics and four reports near that stop. The other four stops still have four clinics within 500 m on the map.",
+          "Our goal was to keep at least four clinics nearby. Does that still work if the team has to follow the streets?",
+          "Measure the walks →",
+        ],
+        [
+          "Only two are close on foot",
+          "From Binny Mill, the Chamarajapet clinic looks just 485 m away. The mapped walk is 668 m. Near MS Building, another clinic is also too far to walk within 500 m.",
+          "Two clinics drop out. The 37 reports stay the same because we only changed how we measure the walk to a clinic.",
+          "Try two different stops →",
+        ],
+        [
+          "Four clinics back in reach",
+          "Keep Lalbagh off the list. Start at JP Nagara 15th Cross and Vinayaka Talkies instead of MS Building and Binny Mill. The team can now walk to four clinics within 500 m of a stop.",
+          "That change puts two more clinics in reach, but leaves two fewer reports nearby. Would the new plan still work if you missed any other stop?",
+          "See what the study found →",
         ],
       ];
       const get = (id) => document.getElementById(id);
       let step = 0;
-      function draw() {
-        const [reports, clinics] = counts[step];
-        const [title, story, action] = steps[step];
-        get("title").textContent = title;
-        get("story").textContent = story;
-        get("next").textContent = action;
-        get("prev").hidden = step === 0;
-        get("payoff").hidden = get("again").hidden = step !== 3;
-        get("progress").innerHTML =
-          '<span class="label">Step ' +
-          (step + 1) +
-          " of 4</span>" +
-          steps
-            .map((_, i) => '<i class="' + (i <= step ? "on" : "") + '"></i>')
-            .join("");
-        get("reports").textContent = reports;
-        get("clinics").textContent = clinics;
-        get("icons").innerHTML = Array.from(
-          { length: 7 },
-          (_, i) =>
-            '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" style="opacity:' +
-            (i < clinics ? 1 : 0.19) +
-            '"><path fill="#132e49" d="M1 15V5H3V2H5V1H11V2H13V5H15V15Z"/><path fill="#fffdf2" d="M2 14V6H4V3H5V2H11V3H12V6H14V14Z"/><path fill="#d84237" d="M7 3H9V5H11V7H9V9H7V7H5V5H7Z"/><path fill="#225675" d="M6 15V10H10V15ZM3 9H5V12H3ZM11 9H13V12H11Z"/></svg>',
-        ).join("");
-        get("status").textContent = [
-          "5 visits · Straight line",
-          "4 visits · Straight line",
-          "4 visits · Walking · 2 short of goal",
-          "4 visits · Walking · Goal met",
-        ][step];
-        get("status").className = step === 2 ? "fail" : "";
+      function roster() {
+        const pick = step === 2,
+          walk = step >= 4,
+          revised = step === 5;
+        const rows = plans[+revised],
+          active = rows.filter((_, i) => pick || i !== 1);
+        const total = (col) => active.reduce((n, row) => n + row[col], 0);
+        const col = walk ? 3 : 2;
+        return (
+          '<div class="tagline">' +
+          (walk ? "Walking distance" : "Straight-line distance") +
+          '</div><div class="row head"><span>Meeting point</span><span>Reports</span><span>Clinics</span></div>' +
+          rows
+            .map(([name, r, d, w], i) => {
+              const gone = !pick && i === 1,
+                changed = revised && (i === 2 || i === 3);
+              const tag = pick ? "button" : "div";
+              return (
+                "<" +
+                tag +
+                ' class="row ' +
+                (gone ? "gone" : changed ? "changed" : "") +
+                '" ' +
+                (pick ? 'data-id="' + i + '" aria-pressed="false"' : "") +
+                "><span>" +
+                name +
+                "</span>" +
+                (gone
+                  ? "<small>Skipped</small><span>–</span>"
+                  : "<span>" + r + "</span><b>" + (walk ? w : d) + "</b>") +
+                "</" +
+                tag +
+                ">"
+              );
+            })
+            .join("") +
+          '<div class="row sum"><span>' +
+          active.length +
+          " visits</span><span>" +
+          total(1) +
+          "</span><span>" +
+          total(col) +
+          '</span></div><div class="note">' +
+          (revised ? "Yellow marks the two new stops. " : "") +
+          "Reports within 250 m • Clinics within 500 m</div>"
+        );
       }
+      function draw() {
+        const [title, story, question, action] = steps[step];
+        get("demo").classList.toggle("start", !step);
+        document.querySelector(".layout").classList.toggle("opening", !step);
+        for (const [key, value] of Object.entries({
+          title,
+          story,
+          question,
+          next: action,
+        }))
+          get(key).textContent = value;
+        get("prev").hidden = !step;
+        get("again").hidden = step !== 5;
+        get("board").hidden = !step;
+        get("payoff").hidden = step !== 5;
+        get("payoff").textContent =
+          step === 5
+            ? "With all five visits, the original plan includes 41 past reports and the new one includes 39. With Lalbagh skipped, those numbers are 37 and 35."
+            : "";
+        get("next").hidden = step === 2;
+        get("progress").innerHTML =
+          step === 0
+            ? '<span class="label">Waterlogging in Bengaluru</span>'
+            : '<span class="label">Step ' +
+              step +
+              " of 5</span>" +
+              steps
+                .slice(1)
+                .map((_, i) => '<i class="' + (i < step ? "on" : "") + '"></i>')
+                .join("");
+        get("board").innerHTML = !step
+          ? ""
+          : step === 1
+            ? '<div class="pixel">One stop, two counts</div><div class="metric"><b>4 reports within 250 m</b><br>Four records of water on nearby streets. The same street can appear more than once.</div><div class="metric"><b>3 clinics within 500 m</b><div id="icons">' +
+              clinicIcon.repeat(3) +
+              '</div>Three places where people may need a clear path to care.</div><div class="note">We chose these distances for the study.</div>'
+            : step === 4
+              ? '<div class="tagline">Binny Mill to Chamarajapet</div>Straight line · 485 m<div class="track"><i style="width:69.29%"></i></div>Walking route · 668 m<div class="track over"><i style="width:95.43%"></i></div><div class="note">The dark mark is the 500 m limit.</div><div class="metric">MS Building to its nearby clinic<br><b>206 m straight · 637 m walking</b></div><div class="metric"><b>4 visits · 37 reports · 2 clinics</b></div>'
+              : roster();
+      }
+      get("board").onclick = (e) => {
+        const button = e.target.closest("button[data-id]");
+        if (!button) return;
+        const i = Number(button.dataset.id),
+          [name, r, c] = plans[0][i];
+        for (const b of get("board").querySelectorAll("button"))
+          b.setAttribute("aria-pressed", String(b === button));
+        get("payoff").hidden = false;
+        get("payoff").textContent =
+          (i === 1 ? "Exactly. " : "") +
+          "Skipping " +
+          name +
+          " leaves " +
+          (7 - c) +
+          " of the seven clinics nearby. " +
+          (i === 1
+            ? "Three depend on this one visit."
+            : "Lalbagh has three clinics, more than any other stop. Try skipping it to test the hardest case.");
+        get("next").hidden = false;
+        get("next").scrollIntoView({block:"nearest"});
+      };
       function show() {
         const research = location.hash === "#research";
         get("demo").hidden = research;
@@ -700,16 +966,18 @@
         window.scrollTo(0, 0);
       }
       get("next").onclick = () => {
-        if (step === 3) {
+        if (step === 5) {
           location.hash = "research";
           return;
         }
         step++;
         draw();
+        window.scrollTo(0, 0);
       };
       get("prev").onclick = () => {
         if (step > 0) step--;
         draw();
+        window.scrollTo(0, 0);
       };
       get("again").onclick = () => {
         step = 0;
