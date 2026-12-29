@@ -6,6 +6,8 @@
 
 Suppose a team has time to inspect five places in Bengaluru after heavy rain. If it misses one visit, how many public clinics will still be within a 500 m walk of the other four stops?
 
+[![Choose which of five Bengaluru inspection stops to skip and see how many clinics remain nearby](assets/demo.png)](https://chandan3108.github.io/Flood_Management_research/)
+
 I used bus stops as meeting points and 458 historical waterlogging reports to decide where to look. The aim was to cover as many reports as possible within 250 m of the stops, while keeping at least five clinics nearby at the start and at least four after any one missed visit.
 
 ## What changed when I checked the walking routes
@@ -34,6 +36,7 @@ The [Research tab](https://chandan3108.github.io/Flood_Management_research/#rese
 | Path | Contents |
 | --- | --- |
 | [One-Stop-Short.pdf](One-Stop-Short.pdf) | Five-page paper. Table V compares the plans on page 5. |
+| [assets/demo.png](assets/demo.png) | Screenshot of the five-stop exercise shown above. |
 | [docs/](docs/) | GitHub Pages serves the walkthrough and research tab from `index.html` and the interactive map from `map.html`. The scenery is in `monsoon.png`. The `fonts/` folder contains Jersey 10 and its license. `.nojekyll` skips site generation. |
 | [paper/](paper/) | LaTeX manuscript and the three figures showing the stop swap, monthly tests and walking distances. |
 | [data/](data/) | Study inputs, source links, checksums and notes on how the records were processed. |
