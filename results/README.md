@@ -15,6 +15,11 @@ For the main finding, compare [external.csv](external.csv) with [shortlist.csv](
 | external.csv, locations.csv, ward_totals.csv | Municipal comparisons, individual stops and ward counts. |
 | reference.csv, episodes.csv | Random comparison sets and three-day complaint windows. |
 | walking.csv, walk_plans.json | Stop-to-clinic distances and the walking links used by the demo. |
+| underpasses.csv | Counts near each municipal point, distance to each original or revised plan and overlap with the reports it covers. |
+| underpass_stops.csv | The six additional stops, nearest site, distance, terrain cell counts and number of clinics within walking distance. |
+| underpass_plans.csv | Five- and six-visit budgets, required sites, feasible counts and one example per scenario. |
 | shortlist.csv | All 792 five-stop combinations. Craw and Lraw omit the endpoint gaps. |
 
 In the comparison tables, free maximizes reports, union sets an initial clinic target, secure adds a cancellation constraint and paired requires a distinct clinic for each stop.
+
+For the underpass experiment, feasibility requires five clinics initially and four after any one visit is lost. Where feasible is zero, the row illustrates the best fallback retaining five initially. It fails the cancellation rule. Plans are ranked first by the minimum clinic count capped at four, then by reports, initial clinics, actual minimum clinics, nearest distances to required points summed, and stop IDs. The 150 m and 300 m tests change only the underpass condition on the same 18 stops. Report and walking thresholds stay fixed.

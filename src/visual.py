@@ -102,4 +102,8 @@ def visit_rows(key):
 plans = [visit_rows(key) for key in ("secure", "revised")]
 assert plans[0][1] == plans[1][1] == ["Lalbagh Main Gate", 4, 3, 3]
 page = (ROOT / "src/story.html").read_text()
+trials = pd.read_csv(ROOT / "results/underpass_plans.csv")
+trials = trials[trials.radius_m == 250]
+assert len(trials) == 8
+page = page.replace("__UNDERPASSES__", trials.to_json(orient="records"))
 (ROOT / "docs/index.html").write_text(page.replace("__PLANS__", json.dumps(plans)))

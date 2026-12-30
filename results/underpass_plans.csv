@@ -1,0 +1,13 @@
+radius_m,visits,required,feasible,reports,initial,minimum,stops,names
+250,5,Neither required,14,39,7,4,20967 21232 22202 30456 35396,Lalbagh Main Gate | Town Hall | KR Pura Extension | JP Nagara 15th Cross | Vinayaka Talkies
+250,5,KR Circle,4,34,7,4,20967 21232 22197 30456 35396,Lalbagh Main Gate | Town Hall | KR Circle | JP Nagara 15th Cross | Vinayaka Talkies
+250,5,Shivananda Circle,2,30,7,4,20967 21232 24239 30456 35396,Lalbagh Main Gate | Town Hall | Shivananda Store | JP Nagara 15th Cross | Vinayaka Talkies
+250,5,Both,0,30,6,3,20967 21232 22197 24239 35396,Lalbagh Main Gate | Town Hall | KR Circle | Shivananda Store | Vinayaka Talkies
+250,6,Neither required,91,49,7,4,20967 21232 22202 28104 30456 35396,Lalbagh Main Gate | Town Hall | KR Pura Extension | Sagar Hospital | JP Nagara 15th Cross | Vinayaka Talkies
+250,6,KR Circle,46,46,7,4,20967 21232 22197 22202 30456 35396,Lalbagh Main Gate | Town Hall | KR Circle | KR Pura Extension | JP Nagara 15th Cross | Vinayaka Talkies
+250,6,Shivananda Circle,25,42,7,4,20967 21232 22202 24239 30456 35396,Lalbagh Main Gate | Town Hall | KR Pura Extension | Shivananda Store | JP Nagara 15th Cross | Vinayaka Talkies
+250,6,Both,8,37,7,4,20967 21232 22197 24239 30456 35396,Lalbagh Main Gate | Town Hall | KR Circle | Shivananda Store | JP Nagara 15th Cross | Vinayaka Talkies
+150,5,Both,0,30,6,3,20967 21232 22197 24239 35396,Lalbagh Main Gate | Town Hall | KR Circle | Shivananda Store | Vinayaka Talkies
+150,6,Both,1,37,7,4,20967 21232 22197 24239 30456 35396,Lalbagh Main Gate | Town Hall | KR Circle | Shivananda Store | JP Nagara 15th Cross | Vinayaka Talkies
+300,5,Both,0,32,6,3,20967 21232 24239 35396 38026,Lalbagh Main Gate | Town Hall | Shivananda Store | Vinayaka Talkies | MS Building
+300,6,Both,10,39,7,4,20967 21232 24239 30456 35396 38026,Lalbagh Main Gate | Town Hall | Shivananda Store | JP Nagara 15th Cross | Vinayaka Talkies | MS Building

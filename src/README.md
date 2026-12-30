@@ -17,6 +17,8 @@
 | wards.py | Assign stops to 2015 ward polygons and match ward names. |
 | external.py | Compare the original plans with municipal data and random samples, then enumerate the walking shortlist. |
 | check_revision.py | Independently recount reports, clinic minima and the Lalbagh example from coordinates and saved walking links. |
+| underpasses.py | Identify both named underpasses, check terrain and count all five- and six-stop plans from 18 stops. |
+| check_underpasses.py | Recompute the comparison from both route responses and the coordinates using the standard library. |
 | figures.py | Draw the three vector figures in the paper. |
 | visual.py, story.html and visual.html | Calculate the walkthrough counts and build the [demo](../docs/index.html) and [map](../docs/map.html) from their templates. |
 | aggregate.py and terrain.py | Optional tools to rebuild ward counts and terrain summaries from the original exports. See the [data notes](../data/README.md). |

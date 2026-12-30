@@ -1,0 +1,124 @@
+{
+  "stops": [
+    20939,
+    22197,
+    20981,
+    20983,
+    21174,
+    24239
+  ],
+  "clinics": [
+    "healthcare_uphc_73"
+  ],
+  "url": "https://routing.openstreetmap.de/routed-foot/table/v1/foot/77.58661,12.97386;77.5864,12.97555;77.5858,12.97703;77.58567,12.97697;77.57938,12.98666;77.57873,12.98724;77.588357,12.978421?sources=0;1;2;3;4;5&destinations=6&annotations=distance,duration",
+  "response": {
+    "code": "Ok",
+    "distances": [
+      [
+        960.7
+      ],
+      [
+        799
+      ],
+      [
+        860
+      ],
+      [
+        891.9
+      ],
+      [
+        1850
+      ],
+      [
+        2021.7
+      ]
+    ],
+    "destinations": [
+      {
+        "hint": "5HIZm-ZyGZt_AQAArAAAAKYBAAAAAAAAwjs4Qg6EpEFw1EpCAAAAAHABAAClAAAAlgEAAAAAAACaCQAA_-afBDgKxgCF558E9QjGAAQAjw8AAAAA",
+        "location": [
+          77.588223,
+          12.978744
+        ],
+        "name": "",
+        "distance": 38.57789549
+      }
+    ],
+    "durations": [
+      [
+        768.3
+      ],
+      [
+        641.4
+      ],
+      [
+        687.9
+      ],
+      [
+        713.3
+      ],
+      [
+        1480.4
+      ],
+      [
+        1617.5
+      ]
+    ],
+    "sources": [
+      {
+        "hint": "tw0UjL0NFIwqAwAA0AAAAAAAAACIAAAAtQBjQt7-Z0EAAAAAeXkYQcUBAAB1AAAAAAAAAEwAAACaCQAAiOCfBB_3xQCy4J8EJPfFAAAADxYAAAAA",
+        "location": [
+          77.586568,
+          12.973855
+        ],
+        "name": "Nrupatunga Road",
+        "distance": 4.590266102
+      },
+      {
+        "hint": "kEpzmDjJKJ5vAQAAXwAAABoBAADcAQAAG3wEQsbMB0H8WstBeSArQggBAABFAAAAywAAAGsBAACaCQAA1t-fBNb9xQDg358Evv3FAAIALwQAAAAA",
+        "location": [
+          77.58639,
+          12.975574
+        ],
+        "name": "Old Post Office Road",
+        "distance": 2.868244536
+      },
+      {
+        "hint": "YR1rkmUda5IAAAAAewEAAEIBAABMAAAAAAAAADp11EF1lLRBL5-qQAAAAADUAAAAtQAAACsAAACaCQAAfd2fBHkDxgCI3Z8EhgPGAAIADxMAAAAA",
+        "location": [
+          77.585789,
+          12.977017
+        ],
+        "name": "Sheshadri Road",
+        "distance": 1.868884038
+      },
+      {
+        "hint": "8rM-mJRKc5gIAAAAmQEAAIgEAABNAAAAs80iPx2B5EGub6JCAXarQAUAAADlAAAAigIAACsAAACaCQAACd2fBE4DxgAG3Z8ESgPGAAIA3wcAAAAA",
+        "location": [
+          77.585673,
+          12.976974
+        ],
+        "name": "Sheshadri Road",
+        "distance": 0.549332855
+      },
+      {
+        "hint": "b7Gfm-oNUpxNAgAAKgAAAKgBAAAwAQAAIW88Qm5aV0CyjgdCE7LCQXkBAAAbAAAADwEAAMMAAACaCQAATsSfBPIoxgB0xJ8EJCnGAAIA7wcAAAAA",
+        "location": [
+          77.579342,
+          12.98661
+        ],
+        "name": "Hare Krishna Road",
+        "distance": 6.89894161
+      },
+      {
+        "hint": "7VAaghlvSo8CAwAAVQEAAAAAAACOAAAAX2J2Qn4_2kEAAAAAnzA2QewBAADbAAAAAAAAAFsAAACaCQAA3sGfBFkrxgDqwZ8EaCvGAAAAPxMAAAAA",
+        "location": [
+          77.578718,
+          12.987225
+        ],
+        "name": "Shivananda Circle Flyover",
+        "distance": 2.109230803
+      }
+    ]
+  }
+}

@@ -589,6 +589,26 @@
           font-size: 1em;
         }
       }
+      #underpasses { scroll-margin-top: 16px; }
+      .crossing { width: 100%; height: auto; display: block; border: var(--ink); margin-top: 14px; }
+      .trial {
+        background: #d9f1eb;
+        border: var(--ink);
+        padding: clamp(14px, 3vw, 24px);
+        margin: 20px 0;
+      }
+      .trial .options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        margin: 16px 0 22px;
+      }
+      .trial input { accent-color: #086b60; width: 18px; height: 18px; vertical-align: middle; }
+      .trial label, #underpasses summary { cursor: pointer; font-weight: 650; }
+      .trial button { font-size: 24px; padding: 8px 12px; }
+      .trial button[aria-pressed="false"] { background: #fffaf0; }
+      .trial #selected { font-size: 15px; margin: 0; }
+      .trial #outcome { font-size: 20px; }
     </style>
   </head>
   <body>
@@ -656,7 +676,8 @@
         <p>
           In the demo, missing Lalbagh leaves two clinics within walking
           distance. Changing two meeting points brings that back to four. But
-          what if the team misses a different visit?
+          what if the team misses a different visit? And which streets have we left out?
+          <a href="#underpasses">Jump to the underpass test ↓</a>
         </p>
         <h3>How we tested the plan</h3>
         <p>
@@ -746,6 +767,84 @@
           minimum back to four. The original and revised plans share 32 reports.
           Nine dropped out and seven came in.
         </p>
+        <section id="underpasses" tabindex="-1">
+          <h3>Can we fit in two underpass checks?</h3>
+          <img class="crossing" src="underpass.png" width="2172" height="724"
+               alt="Pixel illustration of a flooded underpass, with leaves on a drain grate and an auto waiting above the water." />
+          <p>
+            <strong>What did the new plan miss?</strong> The five stops near 39 reports
+            keep at least four clinics within walking distance after a cancellation.
+            But the closest stop to the KR Circle underpass is 1.38 km away.
+            For the Shivananda Circle railway underpass it’s 2.77 km.
+          </p>
+          <p>
+            Rain runs off a paved road into drains. At a dip in the road,
+            water can build up if the outlet is blocked. We checked the two
+            places named as underpasses on a municipal flood map.
+            Here’s why each deserves a closer look.
+          </p>
+          <p>
+            <strong>KR Circle</strong> had nine nearby reports on five dates.
+            Following the <a href="https://www.newindianexpress.com/cities/bengaluru/2023/May/31/bbmp-toclose-kr-circle-underpass-2580375.html">2023 flood</a>,
+            engineers <a href="https://www.newindianexpress.com/cities/bengaluru/2026/Oct/17/bengaluru-central-city-corporation-ends-water-stagnation-at-kr-circle-underpass">described a pipe blocked by silt and debris</a>
+            and a new channel to divert the water in 2026.
+          </p>
+          <p>
+            <strong>Shivananda Circle</strong> had one nearby report, marked
+            unverified. Yet <a href="https://tv9kannada.com/videos/bengaluru-heavy-rain-car-stranded-in-shivananda-circle-underpass-amid-severe-waterlogging-1192614.html">footage from May 2026</a>
+            shows a car stranded in water there. The footage doesn’t tell us why it flooded.
+            These events are outside the period covered by the traffic reports.
+          </p>
+          <div class="trial">
+            <strong>Your turn. Which visits would you reserve?</strong>
+            <p>Keep at least five clinics within a 500 m walk at the start
+            and four if any one visit falls through. Each underpass you select
+            needs a stop within 250 m on the original schedule.</p>
+            <div class="options">
+              <label><input id="kr" type="checkbox" checked /> KR Circle</label>
+              <label><input id="shiv" type="checkbox" checked /> Shivananda Circle</label>
+            </div>
+            <div class="options" role="group" aria-label="Visit budget">
+              <button id="five" aria-pressed="true">5 visits</button>
+              <button id="six" aria-pressed="false">6 visits</button>
+            </div>
+            <div role="status" aria-live="polite" aria-atomic="true">
+              <strong id="outcome"></strong>
+              <p id="reason"></p>
+              <p id="selected"></p>
+            </div>
+          </div>
+          <p>
+            We tried every five- and six-stop plan among 18 stops. None of the six
+            stops near the underpasses has a clinic within a 500 m mapped walk.
+            That’s why keeping both visits leaves fewer stops to cover clinics.
+            Missing a visit can still cancel an underpass check.
+          </p>
+          <p>
+            <strong>What changes with one extra visit?</strong> Keep Lalbagh,
+            Town Hall, JP Nagara and Vinayaka Talkies. Swap KR Pura Extension
+            for KR Circle and add Shivananda Store. Now both sites are on the
+            schedule and four clinics remain nearby even if Lalbagh is skipped.
+            Of all six-stop plans that meet the clinic targets, the best covers
+            49 reports. Requiring both underpasses brings that to 37.
+          </p>
+          <details>
+            <summary>Why doesn’t a map of low ground catch this?</summary>
+            <p>
+              The experimental NRSC map marks no low-lying cells within 250 m
+              of any of those six stops. A terrain map can’t tell us whether a pipe is clear.
+              Bengaluru’s <a href="https://www.cag.gov.in/ag1/karnataka/en/audit-report/details/114419">stormwater audit</a> also found
+              that some drains had lost their links to lakes. Paving leaves less
+              ground to absorb rain. Debris can narrow the space for water to pass under a road.
+            </p>
+            <p>
+              A field team could trace the inlet to the outlet and record any
+              silt, obstruction or recent repair. We haven’t inspected either site.
+              A nearby report may refer to a different street.
+            </p>
+          </details>
+          <p><a href="https://github.com/chandan3108/Waterlogging_Research_Bangalore/blob/main/results/underpass_plans.csv">See the plans and distance tests</a> · <a href="#demo">Try the clinic walkthrough</a></p>
+        </section>
         <h3>What remains uncertain</h3>
         <p>
           The original plan came within 250 m of three municipal vulnerability
@@ -764,10 +863,9 @@
         <p>
           <a
             href="https://github.com/chandan3108/Waterlogging_Research_Bangalore/blob/main/One-Stop-Short.pdf"
-            >One Stop Short · five-page PDF</a
+            >One Stop Short · six-page PDF</a
           >
-          by Chandan N., PES University. See page 5, Table V for the walking
-          comparison.
+          by Chandan N., PES University. Table V compares walks. Table VI covers the underpasses.
         </p>
         <ul>
           <li>
@@ -826,7 +924,8 @@
         <a href="#demo">← Return to the demo</a>
       </article>
       <footer>
-        <a href="map.html">Explore all five plans on the map →</a
+        <a href="#underpasses">Try the underpass challenge →</a>
+        <a href="map.html">Explore the five clinic plans →</a
         ><span>Chandan N. · PES University</span>
       </footer>
     </main>
@@ -982,14 +1081,43 @@
         get("next").hidden = false;
         get("next").scrollIntoView({ block: "nearest" });
       };
+      const trials = [{"radius_m":250,"visits":5,"required":"Neither required","feasible":14,"reports":39,"initial":7,"minimum":4,"stops":"20967 21232 22202 30456 35396","names":"Lalbagh Main Gate | Town Hall | KR Pura Extension | JP Nagara 15th Cross | Vinayaka Talkies"},{"radius_m":250,"visits":5,"required":"KR Circle","feasible":4,"reports":34,"initial":7,"minimum":4,"stops":"20967 21232 22197 30456 35396","names":"Lalbagh Main Gate | Town Hall | KR Circle | JP Nagara 15th Cross | Vinayaka Talkies"},{"radius_m":250,"visits":5,"required":"Shivananda Circle","feasible":2,"reports":30,"initial":7,"minimum":4,"stops":"20967 21232 24239 30456 35396","names":"Lalbagh Main Gate | Town Hall | Shivananda Store | JP Nagara 15th Cross | Vinayaka Talkies"},{"radius_m":250,"visits":5,"required":"Both","feasible":0,"reports":30,"initial":6,"minimum":3,"stops":"20967 21232 22197 24239 35396","names":"Lalbagh Main Gate | Town Hall | KR Circle | Shivananda Store | Vinayaka Talkies"},{"radius_m":250,"visits":6,"required":"Neither required","feasible":91,"reports":49,"initial":7,"minimum":4,"stops":"20967 21232 22202 28104 30456 35396","names":"Lalbagh Main Gate | Town Hall | KR Pura Extension | Sagar Hospital | JP Nagara 15th Cross | Vinayaka Talkies"},{"radius_m":250,"visits":6,"required":"KR Circle","feasible":46,"reports":46,"initial":7,"minimum":4,"stops":"20967 21232 22197 22202 30456 35396","names":"Lalbagh Main Gate | Town Hall | KR Circle | KR Pura Extension | JP Nagara 15th Cross | Vinayaka Talkies"},{"radius_m":250,"visits":6,"required":"Shivananda Circle","feasible":25,"reports":42,"initial":7,"minimum":4,"stops":"20967 21232 22202 24239 30456 35396","names":"Lalbagh Main Gate | Town Hall | KR Pura Extension | Shivananda Store | JP Nagara 15th Cross | Vinayaka Talkies"},{"radius_m":250,"visits":6,"required":"Both","feasible":8,"reports":37,"initial":7,"minimum":4,"stops":"20967 21232 22197 24239 30456 35396","names":"Lalbagh Main Gate | Town Hall | KR Circle | Shivananda Store | JP Nagara 15th Cross | Vinayaka Talkies"}];
+      let visits = 5;
+      function compareVisits() {
+        const both = get("kr").checked && get("shiv").checked;
+        const rule = both ? "Both" : get("kr").checked ? "KR Circle"
+          : get("shiv").checked ? "Shivananda Circle" : "Neither required";
+        const row = trials.find(r => r.visits === visits && r.required === rule);
+        const best = trials.find(r => r.visits === visits && r.required === "Neither required");
+        get("five").setAttribute("aria-pressed", String(visits === 5));
+        get("six").setAttribute("aria-pressed", String(visits === 6));
+        get("outcome").textContent = row.feasible
+          ? row.feasible + " plans work. The best covers " + row.reports + " reports."
+          : "No five-stop plan meets both clinic targets.";
+        get("reason").textContent = row.feasible
+          ? "This plan starts with " + row.initial + " clinics and keeps at least " +
+            row.minimum + " after any one missed visit. " + (rule === "Neither required"
+              ? "Try reserving a visit near each underpass."
+              : "With the same budget and no required underpass visits, the best plan covers " + best.reports + " reports.")
+          : "Even the strongest backup leaves just " + row.minimum +
+            " clinics if you miss Lalbagh. You need four. Try six visits or untick one underpass.";
+        get("selected").textContent = row.feasible ? "One such plan includes " +
+          row.names.split(" | ").join(", ") + "." : "";
+      }
+      get("five").onclick = () => { visits = 5; compareVisits(); };
+      get("six").onclick = () => { visits = 6; compareVisits(); };
+      get("kr").onchange = get("shiv").onchange = compareVisits;
+      compareVisits();
       function show() {
-        const research = location.hash === "#research";
+        const underpasses = location.hash === "#underpasses";
+        const research = underpasses || location.hash === "#research";
         get("demo").hidden = research;
         get("research").hidden = !research;
         get("play").removeAttribute("aria-current");
         get("read").removeAttribute("aria-current");
         get(research ? "read" : "play").setAttribute("aria-current", "page");
-        window.scrollTo(0, 0);
+        if (underpasses) get("underpasses").scrollIntoView();
+        else window.scrollTo(0, 0);
       }
       get("next").onclick = () => {
         if (step === 5) {

@@ -10,6 +10,7 @@
 | inputs.sha256 | Checksums for stops.csv and four KML files downloaded by the [input script](../src/fetch_inputs.py). |
 | external/aliases.csv | Spelling differences between municipal sources. |
 | external/grievances.csv and daily.csv | Monthly and daily counts by ward. Individual complaint records are excluded. |
+| external/underpass_foot.json | Saved foot routes for the six additional stops. |
 | external/foot.json | Saved pedestrian distance matrix, including endpoint offsets. |
 | external/terrain.csv and terrain_source.json | Low-lying cell counts near stops and the original raster request. |
 | external/frozen.sha256 | Checksums of the plans and map data used for the external comparisons. |
@@ -42,8 +43,21 @@ The [ISRO NRSC Bhuvan experimental map](https://bhuvan-app1.nrsc.gov.in/disaster
 
 ### Pedestrian check and follow-up design
 
-[OSRM on FOSSGIS](https://routing.openstreetmap.de/about.html), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. [Fix the map](https://www.openstreetmap.org/fixthemap). See [OSRM table service](https://project-osrm.org/docs/v26.6.1/http.html). The study uses a single stored foot-profile request with 12 origins and 10 destinations. The archived response in foot.json is the reproducible input. A fresh query may change as the network changes. The distances describe the routes chosen by the service. They may not be the shortest possible paths.
+[OSRM on FOSSGIS](https://routing.openstreetmap.de/about.html), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. [Fix the map](https://www.openstreetmap.org/fixthemap). See [OSRM table service](https://project-osrm.org/docs/v26.6.1/http.html). The original clinic comparison uses a single stored foot-profile request with 12 origins and 10 destinations. The archived response in foot.json is the reproducible input. A fresh query may change as the network changes. The distances describe the routes chosen by the service. They may not be the shortest possible paths.
 
 We added both endpoint offsets to route length to account for snapping. Offsets do not verify a traversable connection. All clinics within a direct 750 m of any shortlisted stop entered the matrix. A clinic outside that screen cannot fit the adjusted 500 m walking budget. The screen and resulting service response are restricted to these 12 stops. Reports are still counted by 250 m direct distance. results/walking.csv reports paired distances for nearby points. foot_ columns in external.csv use raw routes and adjusted_ columns add offsets. The 500 m minima agree with and without offsets. Route lengths do not indicate whether a street was open during flooding.
 
 The revised plan is exploratory. shortlist.csv contains all 792 five-of-twelve subsets. Eight pass the five-initial and four-remaining conditions. Two tied at 39 reports. We display KR Pura Extension 22202 to retain the existing platform. The best plan loses its four-clinic minimum at 400 m. It has no independent field test, and no citywide optimality is claimed.
+
+### Underpass case study
+
+The case study selects names matching "underpass" or "under pass" without regard to case in the archived flood_prone.kml. This identifies two points among 70 distinct locations. It is an incomplete inventory. Reports within 250 m of each point are counted separately from reports near meeting points. Dates use Asia/Kolkata and may be anonymized. Filtering on the source authentication flag removes the only nearby Shivananda record.
+
+The six additional stops use a second saved FOSSGIS pedestrian request in underpass_foot.json, including the URL and response. Only one clinic passed the 750 m screen for the group. The same endpoint corrections and OpenStreetMap attribution apply. For terrain, a stop passes the illustrative screen if its terrain.csv pink count is positive. A zero records no mapped cell in the selected class within 250 m. It does not establish the state of a drain or the elevation of the road surface.
+
+- [CAG, Karnataka Report 2 of 2021](https://www.cag.gov.in/ag1/karnataka/en/audit-report/details/114419), Chapters III and V. Runoff, links between drains and lakes, and maintenance.
+- [The New Indian Express, 31 May 2023](https://www.newindianexpress.com/cities/bengaluru/2023/May/31/bbmp-toclose-kr-circle-underpass-2580375.html). KR Circle flooding and drain work.
+- [The New Indian Express, 17 October 2026](https://www.newindianexpress.com/cities/bengaluru/2026/Oct/17/bengaluru-central-city-corporation-ends-water-stagnation-at-kr-circle-underpass). Engineers describe a silt blockage and diversion at KR Circle.
+- [TV9 Kannada, 29 May 2026](https://tv9kannada.com/videos/bengaluru-heavy-rain-car-stranded-in-shivananda-circle-underpass-amid-severe-waterlogging-1192614.html). Footage of waterlogging at the Shivananda Circle railway underpass.
+
+These accounts provide local context outside the traffic record period. They were not added to the 458 records or used to diagnose a blockage.

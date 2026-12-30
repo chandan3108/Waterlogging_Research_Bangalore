@@ -28,7 +28,7 @@
 \maketitle
 \thispagestyle{plain}
 \begin{abstract}
-If a waterlogging survey team misses one of five visits, how many public clinics remain near the other stops? Using 458 reports, 8,539 bus stops and 247 clinic locations in Bengaluru, we maximized reports within 250 m of the chosen stops. We required at least five clinics within 500 m initially and four after any one cancellation. An optimal straight-line plan covered 41 reports. That plan retained four clinics after any one cancellation. With mapped walking distances, missing Lalbagh Main Gate left only two nearby. Of 792 combinations of five stops drawn from a shortlist of 12, eight met both walking targets. The best restored the minimum to four while covering 39 reports. The straight-line plan's wards recorded 91 later water-stagnation complaints, close to the random median of 93. The route check changed which sites we would inspect. The evidence for predicting future flooding was weak.
+If a waterlogging survey team misses one of five visits, how many public clinics remain near the other stops? Using 458 reports, 8,539 bus stops and 247 clinic locations in Bengaluru, we maximized reports within 250 m of the chosen stops. We required at least five clinics within 500 m initially and four after any one cancellation. An optimal straight-line plan covered 41 reports. That plan retained four clinics after any one cancellation. With mapped walking distances, missing Lalbagh Main Gate left only two nearby. Of 792 combinations of five stops drawn from a shortlist of 12, eight met both walking targets. The best restored the minimum to four while covering 39 reports. The straight-line plan's wards recorded 91 later water-stagnation complaints, close to the random median of 93. The revised plan missed two named underpasses. Among 18 stops, no five-visit plan included both and met the clinic targets. Eight six-visit plans did, covering at most 37 reports. The evidence for predicting future flooding was weak.
 \end{abstract}
 \begin{IEEEkeywords}
 waterlogging, maximal coverage, inspection planning, Bengaluru, infrastructure resilience
@@ -39,7 +39,7 @@ In October 2024, waterlogging stranded school buses on Balagere Main Road in Ben
 
 We use bus stops as recognizable meeting points. Historical reports identify places worth revisiting. Public clinics give the team a reason to examine nearby footpaths and crossings. A clinic counts when it lies near a selected stop. Its actual accessibility during a storm remains unknown.
 
-Lalbagh Main Gate illustrates the problem. In one plan, three of the five nearby clinics depend on this single visit. Missing it leaves only two near the other stops. We first ask how much historical report coverage the team must give up to keep at least four clinics nearby after \emph{any} one cancellation. We then check whether the apparent gain survives a change from straight-line distance to walking distance. A separate comparison with later complaints tests how much the historical reports tell us about future conditions.
+Lalbagh Main Gate illustrates the problem. In one plan, three of the five nearby clinics depend on this single visit. Missing it leaves only two near the other stops. We first ask how much historical report coverage the team must give up to keep at least four clinics nearby after \emph{any} one cancellation. We then check whether the apparent gain survives a change from straight-line distance to walking distance. We compare these records with later complaints. Finally, we ask whether the team can also check two underpasses where a blocked route can leave people stranded.
 
 \subsection{Relationship to earlier work}
 Maximal covering location \cite{church} counts distinct demand points within reach of selected sites. O'Hanley and Church \cite{ohanley} examined initial coverage and losses under worst-case disruption. In flood monitoring, Tien \emph{et al.} compared placement objectives including proximity to critical infrastructure \cite{tien}. Liu \emph{et al.} used public observations in drainage sensor placement \cite{liu}.
@@ -236,13 +236,65 @@ The revised plan shares 32 reports with the Binny Mill plan. The change drops ni
 
 We chose the revised plan after examining the routes. Its optimum applies only to the 12 stops. At a 400 m walking limit its minimum falls to three. The revised plan has yet to be tested independently.
 
+\section{Can the team also check two underpasses?}
+\begin{center}
+\includegraphics[width=\columnwidth]{underpass.png}\par
+{\footnotesize\itshape Illustration of water collecting at an underpass in Bengaluru.}
+\end{center}
+The revised plan keeps four clinics nearby after a cancellation. Yet the closest scheduled stop is 1.38 km from the KR Circle underpass and 2.77 km from the Shivananda Circle railway underpass. What would it take to include both?
+\subsection{Where does the rain go?}
+When rain falls on a paved street, less can soak into the ground and more runs toward the nearest inlet. In Bengaluru, stormwater channels (rajakaluves) connect parts of the city to a network of lakes. A government audit documented lost connections between drains and lakes, reduced open ground and severe blockages in drains \cite{cag}. Where water crosses under a road, debris can narrow the opening. At a dip in the road, water can collect faster than the outlet carries it away.
+
+A team might want to check a particular drain even if few drivers reported water there. Would a plan built around reports and clinics leave room for that visit?
+
+\subsection{Two locations with different evidence}
+We took every name containing \emph{underpass} or \emph{under pass} in the 70-point BBMP flood-prone layer \cite{bbmp,archive}. Two matched. This rule misses unnamed crossings and other spellings.
+
+\textit{KR Circle.} After the May 2023 flood, BBMP began work on the drains \cite{kr}. In October 2026, engineers reported finding the old stormwater pipe blocked by silt and debris and described a new diversion \cite{repair}. Nine records on five dates lay within 250 m of the map point. All nine also lay within 250 m of MS Building, even though the stop itself was 254 m from the point. Counting nearby reports and scheduling a visit near a specific structure are different decisions.
+
+\textit{Shivananda Circle railway underpass.} Just one record lay within 250 m. Filtering for authenticated records removes it. In May 2026, local footage showed a car stranded in water at the underpass \cite{shiv}. The cause of flooding on that occasion remains unknown.
+
+The revised plan misses all ten nearby records. The news accounts fall outside the report period. A nearby report may concern another street. The counts cannot establish how often either underpass floods or whether a drain is blocked today.
+
+\subsection{Would a terrain map flag these visits?}
+Suppose the team kept only stops with at least one low-lying NRSC cell center within 250 m. This rule would remove 287 of the 486 eligible stops, including all four near KR Circle and both near Shivananda Circle. A local obstruction can matter even where this layer shows no low-lying cells. Two cases cannot establish how often the map misses a flooded road.
+
+\subsection{What does an extra visit buy?}
+We added all six stops within 250 m of either underpass to the 12 routed stops. We applied the same 750 m clinic screen and routing method \cite{osm}. None of the six added stops had a clinic within a mapped 500 m walk. We checked all 8,568 five-stop and 18,564 six-stop combinations. A required underpass must have a scheduled stop within 250 m in a straight line before cancellations. Only the clinic count is protected after a cancellation.
+
+\begin{table}[t]
+\caption{Underpass visits among 18 stops. Feasible plans have at least five clinics initially and four after any one cancellation. Reports are the best full-plan count among feasible plans.}
+\label{tab:under}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Required sites & Visits & Feasible plans & Reports\\
+\midrule
+None &5&14&39\\
+KR Circle &5&4&34\\
+Shivananda Circle &5&2&30\\
+Both &5&0&---\\
+\midrule
+None &6&91&49\\
+KR Circle &6&46&46\\
+Shivananda Circle &6&25&42\\
+Both &6&8&37\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With five visits, reserving two for the underpasses left just three stops to cover clinics. Even the best such plan with at least five clinics initially could fall to three after a cancellation. With six visits, eight plans passed (Table~\ref{tab:under}). One replaces KR Pura Extension in the revised plan with KR Circle and Shivananda Store. It covers 37 reports and seven clinics. If Lalbagh is missed, four clinics remain near the other stops. With the same six visits and no underpass requirement, the best plan covers 49 reports. The cost of reserving both visits is therefore 12 reports at that budget.
+
+Holding the 18 stops fixed, we changed only the underpass radius to 150 m and 300 m. Five visits still failed at both distances. With six visits, one plan passed at 150 m and ten passed at 300 m. A larger pool of stops might permit a five-visit solution.
+
+\balance
 \section{Limits and implications}
 Routing cannot recover omitted sites such as the two Balagere stops. Visits have equal cost here. Travel between stops, patient volumes, closures and water depth may change priorities. The model protects a count, so the clinics remaining nearby can differ across cancellations.
 
-No field visits took place. Mapped paths reflect ordinary conditions. A field test could fix both plans before a rainy period, verify clinic entrances and walking distances, and record ponding at selected sites and at places with few or no reports.
+No field visits took place. At each underpass a future inspection could trace the inlet to its outlet, record visible silt and obstructions, verify any repair and compare ponding before and after maintenance under similar rainfall. Mapped paths reflect ordinary conditions. A prospective test could register the plans before a rainy period, verify clinic entrances and record ponding at selected and unselected sites.
 
 \section{Conclusion}
-With Lalbagh Main Gate omitted, four clinics lay within the remaining stops' circles, but only two were within a mapped 500 m walk. Changing two stops restored the minimum to four after any single cancellation, reducing full-plan coverage from 41 to 39 reports. Later complaints in the original plan's wards were close to the random median. These results support checking routes before choosing inspection sites. They leave flood prediction and access during storms unresolved.
+With Lalbagh Main Gate omitted, four clinics lay within the remaining stops' circles, but only two were within a mapped 500 m walk. Changing two stops restored the minimum to four after any single cancellation, reducing full-plan coverage from 41 to 39 reports. Later complaints in the original plan's wards were close to the random median. A terrain filter would have excluded every stop near the two underpasses. Reserving both visits cost 12 of 49 reports at a six-visit budget. These comparisons leave flood prediction and access during storms unresolved.
 \section*{Acknowledgment}
 OpenAI ChatGPT with Codex assisted with study design, code, analysis, figures and manuscript drafting.
 
@@ -262,5 +314,9 @@ OpenAI ChatGPT with Codex assisted with study design, code, analysis, figures an
 \bibitem{grievances} BBMP, \emph{BBMP grievances data}, 2024 and 2025 extracts, and \emph{BBMP ward information}, 2015 boundaries, OpenCity.
 \bibitem{may} \emph{The News Minute}, Bengaluru waterlogged after heavy rains, commuters face traffic disruptions, May 19, 2025.
 \bibitem{osm} FOSSGIS, OSRM pedestrian routing service, OpenStreetMap contributors (ODbL), Dec. 2026. routing.openstreetmap.de/about.html
+\bibitem{cag} Comptroller and Auditor General of India, \emph{Management of Storm Water in Bengaluru Urban Area}, Karnataka, Report No. 2 of 2021, chs. III and V, secs. 3.4.3 and 5.2.1.
+\bibitem{kr} \emph{The New Indian Express}, \emph{BBMP to close KR Circle underpass}, May 31, 2023.
+\bibitem{repair} \emph{The New Indian Express}, \emph{Bengaluru Central City Corporation ends water stagnation at KR Circle underpass}, Oct. 17, 2026.
+\bibitem{shiv} \emph{TV9 Kannada}, video report on a car stranded in the Shivananda Circle railway underpass, May 29, 2026, article 1192614.
 \end{thebibliography}
 \end{document}
