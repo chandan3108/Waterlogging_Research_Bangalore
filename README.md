@@ -115,7 +115,8 @@ To typeset the paper, run `pdflatex One-Stop-Short.tex` twice inside [paper/](pa
 
 Chandan N.<br>
 Department of Computer Science and Engineering (Artificial Intelligence and Machine Learning)<br>
-PES University, Bengaluru, India
+PES University, Bengaluru, India<br>
+*Sole-authored preprint*
 
 ## Acknowledgment
 
