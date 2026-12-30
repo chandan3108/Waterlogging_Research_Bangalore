@@ -214,28 +214,30 @@ To allow for reporting delays, we counted complaints on each documented rain dat
 \subsection{Which clinics are within a mapped 500 m walk?}
 Using the FOSSGIS OSRM pedestrian service and OpenStreetMap \cite{osm}, we routed all 120 pairs between the 12 unique stops across the original plans and the ten clinic points within 750 m of any of them. We added the gaps from both endpoints to the mapped network. We kept report circles at 250 m and repeated each cancellation with a 500 m walking limit.
 
-Two links exceed the limit (Fig.~\ref{fig:distance}). The MS Building link grows from 206 to 637~m, and Binny Mill to Chamarajapet from 485 to 668~m. Five clinics remain, just two if Lalbagh is missed. Via Vinayaka Talkies, Chamarajapet is 463~m away, leaving three after the same cancellation. Omitting endpoint gaps yields the same minima.
+Figure~\ref{fig:distance} shows why two clinics fall outside a 500 m walk. The MS Building route measures 637 m instead of 206 m. The walk from Binny Mill to Chamarajapet is 668 m instead of 485 m. From Vinayaka Talkies it is 463 m. Omitting endpoint gaps leaves the minima unchanged.
 
 \begin{table}[t]
-\caption{Clinics within 500 m of a scheduled stop. Initial counts use all five stops. Minimum counts use the worst single cancellation. Reports always use 250 m circles around all five stops.}
-\label{tab:walk}\centering
-\setlength{\tabcolsep}{3.7pt}
-\begin{tabular}{lrrrrr}\toprule
-& &\multicolumn{2}{c}{Straight line}&\multicolumn{2}{c}{Mapped walk}\\
+\caption{How many clinics are within 500 m? We cancelled each visit in turn and show the lowest clinic count for each distance measure. The walking targets are five clinics with all visits and four after any one cancellation. Report totals include all records within 250 m of any of the five planned stops, counted once each.}
+\label{tab:walk}\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}\toprule
+& &\multicolumn{2}{c}{\shortstack{Clinics with\\all five visits}}&\multicolumn{2}{c}{\shortstack{Fewest clinics after\\one cancellation}}\\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
-Plan & Reports & Initial & Min. & Initial & Min.\\\midrule
-Reports only &49&3&2&1&0\\
-Five clinics &46&5&2&4&1\\
-Binny Mill &41&7&4&5&2\\
-Vinayaka Talkies &41&7&4&6&3\\\midrule
-Revised plan &39&7&4&7&4\\\bottomrule
+Plan & \shortstack{Reports\\(5 visits)} & \shortstack{Straight\\line} & \shortstack{Mapped\\walk} & \shortstack{Straight\\line} & \shortstack{Mapped\\walk}\\\midrule
+Reports only &49&3&1&2&0\\
+Five clinics &46&5&4&2&1\\
+Binny Mill &41&7&5&4&2\\
+Vinayaka Talkies &41&7&6&4&3\\\midrule
+Revised plan &39&7&7&4&4\\\bottomrule
 \end{tabular}
 \end{table}
+
+Consider the Binny Mill plan (Table~\ref{tab:walk}). With all five visits, seven clinics fall inside 500 m circles but only five are within a 500 m walk. Cancel Lalbagh Main Gate and those counts fall to four and two. Only the revised plan meets both walking targets.
 
 \subsection{Which five visits meet the walking target?}
 We searched all $\binom{12}{5}=792$ ways to choose five of the 12 stops for which we had routes. Eight combinations met both clinic targets. The two best covered 39 reports and differed only in the KR Pura Extension platform. We kept platform 22202, Lalbagh Main Gate and Town Hall, replacing MS Building and Binny Mill with JP Nagara 15th Cross and Vinayaka Talkies.
 
-The revised plan shares 32 reports with the Binny Mill plan. The change drops nine reports and adds seven. If the team misses Lalbagh, it still has one clinic near JP Nagara, one near Town Hall and two near Vinayaka Talkies. That leaves four clinics and 35 reports, compared with two clinics and 37 reports for the same missed visit in the Binny Mill plan (Table~\ref{tab:walk}).
+The revised plan shares 32 reports with the Binny Mill plan. The change drops nine reports and adds seven. If the team misses Lalbagh, it still has one clinic near JP Nagara, one near Town Hall and two near Vinayaka Talkies. That leaves four clinics and 35 reports, compared with two clinics and 37 reports for the same missed visit in the Binny Mill plan. Table~\ref{tab:walk} shows report totals before cancellation (39 and 41).
 
 We chose the revised plan after examining the routes. Its optimum applies only to the 12 stops. At a 400 m walking limit its minimum falls to three. The revised plan has yet to be tested independently.
 
