@@ -406,7 +406,8 @@
         td,
         th {
           padding: 8px 3px;
-          font-size: 14px;
+          overflow-wrap: anywhere;
+          font-size: clamp(12px, 3.5vw, 14px);
         }
         footer {
           padding: 18px 0;
@@ -695,29 +696,36 @@
         </p>
         <h3>What the different plans achieved</h3>
         <p>
-          The first plan only considers reports. The second also requires five
-          clinics at the start. Binny Mill and Vinayaka Talkies are two versions
-          of the plan that accounts for a missed visit. The last row uses the
-          revised walking plan.
+          Each plan lists five bus stops where the team would meet to inspect
+          nearby streets. The first two plans differ in whether five clinics
+          must be nearby at the start. Binny Mill and Vinayaka Talkies are named
+          after the one stop that differs between them. Both pass the cancellation
+          test in a straight line. Only the walking-distance plan passes on foot.
+        </p>
+        <p>
+          <strong>Reports covered</strong> counts past waterlogging reports
+          within 250 m of any of the five stops, counting each report once.
+          For the clinic columns, we skipped each visit in turn and recorded
+          the fewest clinics within 500 m of the remaining stops.
         </p>
         <table>
           <thead>
             <tr>
-              <th>Plan</th>
-              <th>Reports<br />all 5 visits</th>
-              <th>Clinics left<br />straight line</th>
-              <th>Clinics left<br />walking</th>
+              <th>Inspection plan</th>
+              <th>Reports covered<br />(5 visits)</th>
+              <th>Fewest clinics<br />straight line</th>
+              <th>Fewest clinics<br />walking</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Reports only</td>
+              <td>No clinic requirement</td>
               <td>49</td>
               <td>2</td>
               <td>0</td>
             </tr>
             <tr>
-              <td>Five clinics</td>
+              <td>Minimum five clinics</td>
               <td>46</td>
               <td>2</td>
               <td>1</td>
@@ -735,7 +743,7 @@
               <td>3</td>
             </tr>
             <tr>
-              <td>Revised</td>
+              <td>Walking-distance plan</td>
               <td>39</td>
               <td>4</td>
               <td>4</td>
@@ -743,10 +751,10 @@
           </tbody>
         </table>
         <p>
-          For each plan we skipped each stop in turn. The clinic columns show
-          the lowest count across those five tests. The report column includes
-          all five stops. That’s why the demo shows 35 reports when you skip
-          Lalbagh in the revised plan and the table shows 39.
+          <strong>Why does the demo show 35 instead of 39?</strong>
+          The walking-distance plan covers 39 reports with all five visits.
+          Skipping Lalbagh Main Gate leaves out four reports, so the other
+          four stops cover 35.
         </p>
         <h3>Why the circles were misleading</h3>
         <p>
@@ -764,7 +772,7 @@
           among the 12 stops with routes. Eight met both walking targets. Two
           tied for the highest report count. Replacing MS Building and Binny
           Mill with JP Nagara 15th Cross and Vinayaka Talkies brought the
-          minimum back to four. The original and revised plans share 32 reports.
+          minimum back to four. The Binny Mill and walking-distance plans share 32 reports.
           Nine dropped out and seven came in.
         </p>
         <section id="underpasses" tabindex="-1">
@@ -856,7 +864,7 @@
         <p>
           This is a planning exercise. Routes describe ordinary conditions. No
           field visits confirmed entrances or safe passage during a flood. The
-          revised plan was chosen after seeing the routes and has only been
+          walking-distance plan was chosen after seeing the routes and has only been
           tested within the shortlist.
         </p>
         <details>
@@ -1025,7 +1033,7 @@
           total(col) +
           '</span></div><div class="note">' +
           (revised ? "Yellow marks the two new stops. " : "") +
-          "Reports within 250 m • Clinics within 500 m</div>"
+          "Waterlogging reports within 250 m • Clinics within 500 m</div>"
         );
       }
       function draw() {
