@@ -58,7 +58,7 @@ This study helps decide where to send a team. Whether people can reach a clinic 
 | [One-Stop-Short.pdf](One-Stop-Short.pdf) | Five-page paper. Table V compares the plans on page 5. |
 | [assets/demo.png](assets/demo.png) | Screenshot of the five-stop exercise shown above. |
 | [docs/](docs/) | GitHub Pages serves the walkthrough and research tab from `index.html` and the interactive map from `map.html`. The scenery is in `monsoon.png`. The `fonts/` folder contains Jersey 10 and its license. `.nojekyll` skips site generation. |
-| [paper/](paper/) | LaTeX manuscript and the three figures showing the stop swap, monthly tests and walking distances. |
+| [paper/](paper/) | LaTeX manuscript, title illustration and three research figures showing the stop swap, monthly tests and walking distances. |
 | [data/](data/) | Study inputs, source links, checksums and notes on how the records were processed. |
 | [src/](src/) | Python model, checks, figure generation and the HTML template. The folder guide explains each script. |
 | [results/](results/) | Saved plans, distances, comparisons and a guide to the output files. |
