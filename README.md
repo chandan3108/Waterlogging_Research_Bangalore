@@ -1,6 +1,6 @@
 # One Stop Short
 
-**Which streets in Bengaluru should a team inspect before the next heavy rain?**
+**How a Missed Visit Changes Waterlogging Inspection Priorities in Bengaluru**
 
 [Try the demo](https://chandan3108.github.io/Waterlogging_Research_Bangalore/) · [Read the paper (PDF)](One-Stop-Short.pdf) · [See the data sources](data/README.md)
 
