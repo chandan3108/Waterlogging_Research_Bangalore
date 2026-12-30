@@ -2,7 +2,7 @@
 
 **Which streets in Bengaluru should a team inspect before the next heavy rain?**
 
-[Try the demo](https://chandan3108.github.io/Flood_Management_research/) · [Read the paper (PDF)](One-Stop-Short.pdf) · [See the data sources](data/README.md)
+[Try the demo](https://chandan3108.github.io/Waterlogging_Research_Bangalore/) · [Read the paper (PDF)](One-Stop-Short.pdf) · [See the data sources](data/README.md)
 
 Imagine walking to a public clinic after a downpour. The crossing you usually take is under water. The clinic is still open, but getting there now means a long detour.
 
@@ -14,9 +14,9 @@ There’s one more problem. If the team runs out of time, it might miss a visit.
 
 ## Try it yourself
 
-[Open the walkthrough](https://chandan3108.github.io/Flood_Management_research/) and pick the stop you think the team can least afford to miss. You can try every choice in your browser.
+[Open the walkthrough](https://chandan3108.github.io/Waterlogging_Research_Bangalore/) and pick the stop you think the team can least afford to miss. You can try every choice in your browser.
 
-[![Five inspection stops with the number of reports and clinics near each one. Click to try the demo.](assets/demo.png)](https://chandan3108.github.io/Flood_Management_research/)
+[![Five inspection stops with the number of reports and clinics near each one. Click to try the demo.](assets/demo.png)](https://chandan3108.github.io/Waterlogging_Research_Bangalore/)
 
 ## What counts as one visit?
 
@@ -49,7 +49,7 @@ I tested [all 792 ways to choose five stops](results/shortlist.csv) from the 12 
 
 This study helps decide where to send a team. Whether people can reach a clinic during a storm still needs to be checked on foot. The original plan’s wards recorded 91 later waterlogging complaints, close to the median of 93 for randomly chosen plans. That gives little evidence that the plan predicts future flooding.
 
-[Explore other missed visits on the map](https://chandan3108.github.io/Flood_Management_research/map.html) · [See the full comparison and sources](https://chandan3108.github.io/Flood_Management_research/#research)
+[Explore other missed visits on the map](https://chandan3108.github.io/Waterlogging_Research_Bangalore/map.html) · [See the full comparison and sources](https://chandan3108.github.io/Waterlogging_Research_Bangalore/#research)
 
 ## Repository guide
 
