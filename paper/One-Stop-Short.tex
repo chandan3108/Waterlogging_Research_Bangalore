@@ -88,12 +88,22 @@ To see why this works, set indicators to their covered values. Outside $T$ the f
 
 We maximize $(p+1)\sum_a y_a+\sum_h z_h-\epsilon(x)$, where $p$ counts clinic columns. The tie cost $\epsilon(x)$ is the sum of selected numeric stop IDs divided by the product of $(k+1)$ and the largest feed ID. It is less than one, so the model favors reports first, then clinics, then smaller ID sums. IDs have no planning significance. We implemented the model in Python using SciPy's interface to HiGHS, with zero requested relative optimality gap. In the main instance the model chooses five of 486 candidates. Only those stop choices require integer variables. We independently recomputed coverage after each possible deletion.
 
-\subsection{Comparisons and checks}
-The raw ranking selects the $k$ largest individual report counts. Greedy selection adds the stop covering the most previously uncovered reports. Both break ties by smaller ID. We also solve the report-only and initial-floor problems without cancellation constraints. A stricter comparator requires a matching of size $k$ between selected stops and distinct nearby clinics. With one matched clinic per visit, any $k-1$ visits retain at least $k-1$ distinct clinics. The converse can fail because visits may contribute unequal numbers of clinics.
+\subsection{What do the plan names mean?}
+A \emph{plan} lists the stops where the team meets to inspect nearby streets. Table~\ref{tab:plans} compares six ways to choose five stops.
+\par\smallskip
+{\small
+\noindent\textbf{Raw ranking} picks the five stops with the most nearby reports, even when their reports overlap.\par
+\noindent\textbf{Marginal greedy} adds the stop covering the most new reports at each step. Both rules break ties by smaller stop ID.\par
+\noindent\textbf{Reports only} chooses all five stops together to cover as many distinct reports as possible, regardless of clinics.\par
+\noindent\textbf{Five clinics} adds a requirement. The stops together must cover at least five clinics within 500 m. The team still visits the stops, not the clinics.\par
+\noindent\textbf{Cancellation-robust} also requires four or more clinics to remain nearby after any one visit is cancelled.\par
+\noindent\textbf{Distinct pairing} assigns a different clinic to each stop. This guarantees four after a cancellation but excludes plans where a stop has no nearby clinic.\par}
+\smallskip
+Later tables name specific plans. \emph{Binny Mill} and \emph{Vinayaka Talkies} share four stops and differ only in the fifth. The \emph{revised plan} uses mapped walks to measure clinic distance.
 
-The cancellation plan starts near seven clinics. This suggested a simpler rule. We required $k+2$ clinics initially, then tested all single cancellations. This post hoc comparison uses the same objective and tie rules. Tied plans may differ in how well they survive a missed visit.
+We also tested a shortcut suggested by the seven clinics in the Binny Mill plan. Would starting with $k+2$ clinics suffice without an explicit cancellation rule?
 
-We checked 40 cancellation and 36 matching instances by enumerating every three-stop subset of ten sampled real candidates per instance. All primary and secondary objective values agreed. A separate scalar distance calculation reproduced counts for 39 plans on the report--clinic trade-off curves. These checks test the code. Coordinate accuracy remains an open question.
+To check the model, we tried every three-stop subset of ten sampled stops in 40 cancellation and 36 pairing problems. All report and clinic optima agreed. An independent distance calculation reproduced counts for 39 plans. These checks cannot verify source coordinates.
 
 \section{Results with straight-line distances}
 \begin{table}[t]
@@ -115,14 +125,14 @@ Distinct pairing &41&5&4&16\\\bottomrule
 \label{fig:sites}
 \end{figure}
 \subsection{Where the optimization matters}
-Raw ranking selects two KR Pura Extension platforms, IDs 22202 and 22203. Despite their high individual counts, the five visits together cover only 33 distinct reports (Table~\ref{tab:plans}). Marginal greedy selection reaches the unconstrained optimum of 49. Exact optimization adds no reports over greedy selection here.
+Raw ranking picks two KR Pura Extension platforms (22202 and 22203). Overlapping coverage leaves just 33 distinct reports across five stops. Marginal greedy reaches the same 49 as exact optimization (Table~\ref{tab:plans}).
 
-When we require five nearby clinics, the best plan covers 46 reports. We call it the \emph{five-clinic plan}. Missing Lalbagh Main Gate removes four reports and three of the five clinics. Substituting Binny Mill for Sagar Hospital before the visits reduces the full count to 41 reports and increases the clinic count to seven (Fig.~\ref{fig:sites}). We call this cancellation-robust plan the \emph{Binny Mill plan}. Missing Lalbagh now leaves 37 reports and four clinic points. The team still loses the same three points near Lalbagh. The gain comes from including two different clinics elsewhere. No particular clinic is guaranteed to remain in scope.
+The five-clinic plan covers 46 reports. Missing Lalbagh Main Gate costs four reports and three clinics. Replacing Sagar Hospital with Binny Mill gives 41 reports and seven clinics (Fig.~\ref{fig:sites}). Missing Lalbagh still costs the same three clinics, but four now remain near the other stops, along with 37 reports. The model protects a count, so which clinics remain can vary.
 
-To check what proximity means here, we measured the distance from each of the seven clinic points to the closest report near its associated stop. All seven have such a report within 500 m, but only four do within 250 m. A survey still needs to establish whether the waterlogged location lies along a path that patients use.
+All seven clinics are within 500 m of a report near their stop, but only four are within 250 m. A field visit would establish whether patients use the affected street.
 
 \subsection{When does a simpler rule work?}
-Keeping the initial clinic target at five and raising $q$ from two through five gives report optima of 46, 44, 41 and 39, respectively. A planner willing to retain only three clinic points could therefore recover three reports relative to the main cancellation plan.
+With five clinics required initially, raising the minimum after cancellation from two to three, four and five reduces the maximum report count from 46 to 44, 41 and 39, respectively.
 
 We varied $k\in\{3,5,7\}$, report radius in $\{150,250,350\}$ m and clinic radius in $\{300,500,700\}$ m, setting $b=k$ and $q=k-1$. The cancellation rule costs reports relative to the initial clinic target in 22 of 27 settings. It matches or improves upon distinct pairing in every setting by construction, with strict improvement in 10. For seven stops at 150 m and 300 m, the initial clinic target allows 35 reports, cancellation allows 34 and pairing allows 26. All settings use one dataset. These frequencies describe sensitivity across design choices.
 
