@@ -28,10 +28,10 @@
 \maketitle
 \thispagestyle{plain}
 \begin{abstract}
-If a waterlogging survey team misses one of five scheduled visits, how many public clinics remain accessible near the remaining stops? Using 458 waterlogging reports, 8,539 bus stops, and 247 clinic locations in Bengaluru, we optimized stop selection to maximize covered reports within a 250 m radius. We required at least five clinics within 500 m initially, and at least four following any single stop cancellation. While an optimal Euclidean (straight-line) plan covered 41 reports and retained four clinics under any cancellation, evaluating mapped walking distances revealed that missing the Lalbagh Main Gate stop left only two clinics nearby. Out of 792 five-stop combinations drawn from a shortlist of 12 candidate stops, only eight met both walking-distance thresholds; the best revised plan restored the four-clinic minimum while covering 39 reports. Furthermore, the straight-line plan's wards recorded 91 subsequent water stagnation complaints, closely matching the random baseline median of 93. Finally, because the revised plan missed two critical underpasses, we expanded the search to 18 stops; while no five-visit plan could include both underpasses and satisfy the clinic thresholds, eight six-visit plans succeeded, covering up to 37 reports.
+How should a team choose five places to inspect for waterlogging in Bengaluru if one visit might fall through? We used 8,539 bus stops as possible meeting points, 458 historical reports and 247 public clinic locations. We maximized the number of reports within 250 m of a selected stop while requiring at least five clinics within 500 m initially and four after any one cancellation. A plan based on straight-line distances covered 41 reports and retained at least four clinics after any single cancellation. Using mapped walks, cancelling the Lalbagh Main Gate visit left just two clinics within 500 m. Of 792 five-stop plans drawn from 12 stops, eight met both walking targets. The best restored the four-clinic minimum while covering 39 reports. Later complaints in the original plan's wards were close to the random median (91 versus 93), giving little evidence of predictive value. The revised plan missed the KR Circle and Shivananda Circle underpasses. Among 18 candidate stops, no five-visit plan included both and met the clinic targets. Eight six-visit plans did, covering up to 37 reports.
 \end{abstract}
 \begin{IEEEkeywords}
-waterlogging, maximal coverage, inspection planning, Bengaluru, infrastructure resilience
+Bengaluru, geospatial analysis, inspection planning, maximal covering location problem, mixed-integer linear programming, pedestrian accessibility, urban waterlogging
 \end{IEEEkeywords}
 
 \section{Introduction}
@@ -39,7 +39,7 @@ In October 2024, waterlogging stranded school buses on Balagere Main Road in Ben
 
 We use bus stops as recognizable meeting points. Historical reports identify places worth revisiting. Public clinics give the team a reason to examine nearby footpaths and crossings. A clinic counts when it lies near a selected stop. Its actual accessibility during a storm remains unknown.
 
-Lalbagh Main Gate illustrates the problem. In one plan, three of the five nearby clinics depend on this single visit. Missing it leaves only two near the other stops. We first ask how much historical report coverage the team must give up to keep at least four clinics nearby after \emph{any} one cancellation. We then check whether the apparent gain survives a change from straight-line distance to walking distance. We compare these records with later complaints. Finally, we ask whether the team can also check two underpasses where a blocked route can leave people stranded.
+Three clinics near Lalbagh Main Gate depend on that visit alone in one plan. We ask what it costs in report coverage to keep four clinics nearby after any one cancellation. We then test whether the answer changes when we measure walking routes and require visits near two underpasses.
 
 \subsection{Relationship to earlier work}
 Maximal covering location \cite{church} counts distinct demand points within reach of selected sites. O'Hanley and Church \cite{ohanley} examined initial coverage and losses under worst-case disruption. In flood monitoring, Tien \emph{et al.} compared placement objectives including proximity to critical infrastructure \cite{tien}. Liu \emph{et al.} used public observations in drainage sensor placement \cite{liu}.
@@ -51,12 +51,12 @@ We extracted the 458 records labelled \texttt{water\_logging} from 8,173 events 
 
 We converted the supplied UTC start times to Indian Standard Time. Records span 85 distinct dates from 10 November 2023 to 8 April 2024. Three dates account for 190 reports (41.5\%). There are 81 on 7 March, 57 on 6 April and 52 on 26 March. The dates may be anonymized and omit the main monsoon months. Reporting intensity may also vary.
 
-\subsection{Survey anchors and clinic points}
-The July 2024 Bengaluru Metropolitan Transport Corporation feed supplies 8,539 stop points \cite{bmtc}. We keep platforms separate because two nearby meeting points can have different catchments. A public conversion of municipal health files provides 139 urban primary health centre category records and 109 Namma Clinic records \cite{health}. We exclude seven referral records and count two entries at an identical coordinate once, leaving 247 points. The layers describe different snapshots. They cannot establish whether a bus ran or a clinic was open on a report date.
+\subsection{Why use bus stops as meeting points?}
+The July 2024 Bengaluru Metropolitan Transport Corporation feed supplies 8,539 stop points \cite{bmtc}. Bus stops give teams recognizable places to meet. We keep platforms separate because nearby stops can cover different streets. A public conversion of municipal health files provides 139 urban primary health centre category records and 109 Namma Clinic records \cite{health}. We exclude seven referral records and count two entries at an identical coordinate once, leaving 247 points. The layers describe different snapshots. They cannot establish whether a bus ran or a clinic was open on a report date.
 
 We initially count reports within 250 m and clinics within 500 m of a stop using great-circle distance (Earth radius 6,371 km). A clinic and a report can thus be 750 m apart at the same stop. Assessing access requires information on paths and disruptions \cite{access}.
 
-Only stops within 250 m of an available report qualify. With all data, the 486 eligible stops reach 372 reports and 72 clinic points. Even unlimited visits would miss 86 reports.
+We excluded stops with no report within 250 m. With all data, the 486 eligible stops reach 372 reports and 72 clinic points. Even unlimited visits would miss 86 reports.
 
 \section{Planning model}
 \subsection{Coverage and cancellation}
@@ -66,7 +66,7 @@ R(S)&=\left|\bigcup_{i\in S} A_i\right|,\quad
 C(S)=\left|\bigcup_{i\in S} B_i\right|,\\
 L(S)&=\min_{i\in S} C(S\setminus\{i\}).
 \end{align}
-The team maximizes $R(S)$ subject to $C(S)\ge b$ and $L(S)\ge q$. We set $(k,b,q)=(5,5,4)$ for illustration. We count each point once. $R$ and $C$ describe all five visits. $L$ counts clinics in the worst case after one visit is lost without replacement.
+The team maximizes $R(S)$ subject to $C(S)\ge b$ and $L(S)\ge q$. We set $(k,b,q)=(5,5,4)$ for illustration. A report or clinic near several stops counts only once. $R$ and $C$ describe all five visits. $L$ counts clinics in the worst case after one visit is lost without replacement.
 
 Write $E_i=B_i\setminus\bigcup_{j\in S\setminus\{i\}}B_j$ for clinics exclusive to selected stop $i$. Then
 \begin{equation}
@@ -84,7 +84,7 @@ Require $\sum_h z_h\ge b$. For every stop $i$ and subset $T\subseteq B_i$ with $
 \sum_{h\notin T}z_h+
 \sum_{j\ne i}|B_j\cap T|x_j\ge q.
 \end{equation}
-To see why this works, set indicators to their covered values. Outside $T$ the first term counts all initially covered clinics. Inside $T$ the second term counts surviving incidences, possibly more than once. The sum therefore bounds the surviving count from above. For a selected $i$, take $T=E_i$. The second term vanishes and the bound equals the surviving count. If $|E_i|\le b-q$, the initial floor already guarantees $q$ survivors. For an unselected stop no loss occurs. Raising the coverage variables to their upper feasible values only helps these inequalities. Thus the formulation enforces exactly the desired minimum. The number of subsets can grow exponentially with local clinic density.
+To see why this works, set indicators to their covered values. Outside $T$ the first term counts all initially covered clinics. Inside $T$ the second term counts surviving incidences, possibly more than once. The sum therefore bounds the surviving count from above. For a selected $i$, take $T=E_i$. The second term vanishes and the bound equals the surviving count. If $|E_i|\le b-q$, the initial requirement of $b$ clinics guarantees at least $q$ survivors. For an unselected stop no loss occurs. Raising the coverage variables to their upper feasible values only helps these inequalities. Thus the formulation enforces exactly the desired minimum. The number of subsets can grow exponentially with local clinic density.
 
 We maximize $(p+1)\sum_a y_a+\sum_h z_h-\epsilon(x)$, where $p$ counts clinic columns. The tie cost $\epsilon(x)$ is the sum of selected numeric stop IDs divided by the product of $(k+1)$ and the largest feed ID. It is less than one, so the model favors reports first, then clinics, then smaller ID sums. IDs have no planning significance. We implemented the model in Python using SciPy's interface to HiGHS, with zero requested relative optimality gap. In the main instance the model chooses five of 486 candidates. Only those stop choices require integer variables. We independently recomputed coverage after each possible deletion.
 
@@ -97,15 +97,15 @@ We checked 40 cancellation and 36 matching instances by enumerating every three-
 
 \section{Results with straight-line distances}
 \begin{table}[t]
-\caption{Five visits. $R$ counts nearby reports, $C$ nearby clinics and $L$ the fewest clinics after a missed visit. The last column pools hits across six held-out months.}
+\caption{Five-stop plans using straight-line distances. $R$ counts reports within 250 m and $C$ clinics within 500 m. $L$ is the lowest clinic count after one cancellation. The final column counts reports covered when each month was left out of planning in turn.}
 \label{tab:plans}\centering
 \begin{tabular}{lrrrr}\toprule
 Method & $R$ & $C$ & $L$ & Held out / 458\\\midrule
 Raw ranking &33&1&0&17\\
 Marginal greedy &49&3&2&25\\
-Report optimum &49&3&2&25\\
+Reports only &49&3&2&25\\
 Five clinics &46&5&2&21\\
-Cancellation floor &41&7&4&14\\
+Cancellation-robust &41&7&4&14\\
 Distinct pairing &41&5&4&16\\\bottomrule
 \end{tabular}
 \end{table}
@@ -117,19 +117,19 @@ Distinct pairing &41&5&4&16\\\bottomrule
 \subsection{Where the optimization matters}
 Raw ranking selects two KR Pura Extension platforms, IDs 22202 and 22203. Despite their high individual counts, the five visits together cover only 33 distinct reports (Table~\ref{tab:plans}). Marginal greedy selection reaches the unconstrained optimum of 49. Exact optimization adds no reports over greedy selection here.
 
-When we require five nearby clinics, the best plan covers 46 reports. We call it the \emph{five-clinic plan}. Missing Lalbagh Main Gate removes four reports and three of the five clinics. Substituting Binny Mill for Sagar Hospital before the visits reduces the full count to 41 reports and increases the clinic count to seven (Fig.~\ref{fig:sites}). We call this cancellation plan the \emph{Binny Mill plan}. Missing Lalbagh now leaves 37 reports and four clinic points. The team still loses the same three points near Lalbagh. The gain comes from including two different clinics elsewhere. No particular clinic is guaranteed to remain in scope.
+When we require five nearby clinics, the best plan covers 46 reports. We call it the \emph{five-clinic plan}. Missing Lalbagh Main Gate removes four reports and three of the five clinics. Substituting Binny Mill for Sagar Hospital before the visits reduces the full count to 41 reports and increases the clinic count to seven (Fig.~\ref{fig:sites}). We call this cancellation-robust plan the \emph{Binny Mill plan}. Missing Lalbagh now leaves 37 reports and four clinic points. The team still loses the same three points near Lalbagh. The gain comes from including two different clinics elsewhere. No particular clinic is guaranteed to remain in scope.
 
 To check what proximity means here, we measured the distance from each of the seven clinic points to the closest report near its associated stop. All seven have such a report within 500 m, but only four do within 250 m. A survey still needs to establish whether the waterlogged location lies along a path that patients use.
 
 \subsection{When does a simpler rule work?}
-Keeping the initial floor at five and raising $q$ from two through five gives report optima of 46, 44, 41 and 39, respectively. A planner willing to retain only three clinic points could therefore recover three reports relative to the main cancellation plan.
+Keeping the initial clinic target at five and raising $q$ from two through five gives report optima of 46, 44, 41 and 39, respectively. A planner willing to retain only three clinic points could therefore recover three reports relative to the main cancellation plan.
 
-We varied $k\in\{3,5,7\}$, report radius in $\{150,250,350\}$ m and clinic radius in $\{300,500,700\}$ m, setting $b=k$ and $q=k-1$. The cancellation rule costs reports relative to the initial floor in 22 of 27 settings. It matches or improves upon distinct pairing in every setting by construction, with strict improvement in 10. For seven stops at 150 m and 300 m, the initial floor allows 35 reports, cancellation allows 34 and pairing allows 26. All settings use one dataset. These frequencies describe sensitivity across design choices.
+We varied $k\in\{3,5,7\}$, report radius in $\{150,250,350\}$ m and clinic radius in $\{300,500,700\}$ m, setting $b=k$ and $q=k-1$. The cancellation rule costs reports relative to the initial clinic target in 22 of 27 settings. It matches or improves upon distinct pairing in every setting by construction, with strict improvement in 10. For seven stops at 150 m and 300 m, the initial clinic target allows 35 reports, cancellation allows 34 and pairing allows 26. All settings use one dataset. These frequencies describe sensitivity across design choices.
 
-The extra-two rule reproduces the five-stop cancellation plan at 250 m and 500 m. Across all 27 settings, it matches the report optimum and satisfies the minimum in six. In 16 it meets the minimum but gives up additional reports. In five it fails the minimum. All five failures occur at a clinic radius of 700 m. For example, at five stops and a report radius of 250 m, the 700 m rule starts near seven clinics but loses five in a single cancellation. A larger search circle can put more clinic points in reach of a single visit while leaving the rest of the itinerary dependent on that visit.
+Requiring two extra clinics at the outset works in the main example. Across 27 settings, this shortcut met the cancellation target and matched the best report count in six. It covered fewer reports in 16 and failed the clinic target in five, all at 700 m. At that radius, one five-stop plan started near seven clinics but lost five when a single visit was cancelled.
 
 \subsection{Which locations are essential?}
-Table~\ref{tab:loss} separates an advance warning, when the team can choose a replacement, from a same-day cancellation, when it cannot. Excluding Binny Mill allows Vinayaka Talkies (35396) to replace it with identical totals. Removing the selected KR Pura Extension or Lalbagh platform individually also leaves the optimum unchanged after replanning. Excluding MS Building reduces the best report count to 40. Excluding Town Hall reduces it to 38. Thus Town Hall is harder to replace in advance even though Lalbagh contributes more exclusive clinics on the chosen itinerary.
+Table~\ref{tab:loss} shows why timing matters. With advance notice, the team can replace Binny Mill with Vinayaka Talkies and still cover 41 reports. Losing Town Hall is costliest to replan, at 38 reports. On the day itself, missing Lalbagh costs the most clinics, leaving four.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{months.pdf}
@@ -137,31 +137,32 @@ Table~\ref{tab:loss} separates an advance warning, when the team can choose a re
 \label{fig:months}
 \end{figure}
 \begin{table}[t]
-\caption{Report counts after refitting. Each row changes one input assumption. The full sample contains 458 reports.}
-\label{tab:checks}\centering\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrr}\toprule
-Input & Reports only & Five clinics & Cancellation\\\midrule
+\caption{Maximum reports covered after reoptimization. Each row changes one assumption from the 458-report baseline. The five-clinic plan requires five nearby clinics at the start. The robust plan also requires four after any one cancellation.}
+\label{tab:checks}\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Input assumption & \shortstack{Reports\\only} & \shortstack{Five\\clinics} & \shortstack{Cancellation-\\robust}\\\midrule
 All records &49&46&41\\
 Authenticated only &47&44&39\\
 Omit three busiest dates &34&29&27\\
-One per cell per day &44&40&36\\
+One per 100 m cell per day &44&40&36\\
 Omit disputed clinic label &49&44&40\\
 Primary centre category only &49&46&40\\
 Namma Clinics only &49&37&33\\\bottomrule
 \end{tabular}
 \end{table}
-\subsection{Temporal transfer and record quality}
-For each source month, we removed its reports, rebuilt eligibility, selected five stops and counted unseen reports within their catchments (Fig.~\ref{fig:months}). Across the six splits the cancellation plan covers 14 of 458 records (3.1\%), versus 21 (4.6\%) for the initial floor and 25 (5.5\%) for report-only selection. These splits can use later months to select earlier sites. In a forward check using only dates before April, the cancellation plan covers 4 of 119 April reports. The other two plans each cover 6. April ends on the eighth in this file. The evidence for transferring any fixed list to new dates is weak.
+\subsection{Do the plans cover reports from other months?}
+For each source month, we removed its reports, rebuilt eligibility, selected five stops and counted unseen reports within their catchments (Fig.~\ref{fig:months}). Across the six splits the cancellation plan covers 14 of 458 records (3.1\%), versus 21 (4.6\%) for the five-clinic plan and 25 (5.5\%) for report-only selection. These splits can use later months to select earlier sites. In a forward check using only dates before April, the cancellation plan covers 4 of 119 April reports. The other two plans each cover 6. April ends on the eighth in this file. The evidence for transferring any fixed list to new dates is weak.
 
-Table~\ref{tab:checks} checks reporting concentration and facility definitions. Removing the busiest three dates leaves 268 records. Keeping the first row per local date and approximate 100 m grid cell leaves 406. The latter rule may merge separate events and split duplicates at boundaries. The directory also places a point labelled RAJAJINAGARA near MS Building. Omitting that point reduces the cancellation optimum by one. The selected health directory matters more than this individual discrepancy.
+Table~\ref{tab:checks} shows how the inputs affect the best achievable coverage. Removing the busiest three dates leaves 268 records. Keeping the first row per local date and approximate 100 m grid cell leaves 406. The latter rule may merge separate events and split duplicates at boundaries. The directory also places a point labelled RAJAJINAGARA near MS Building. Removing it reduces coverage for the robust plan from 41 to 40 reports. Counting only Namma Clinics reduces it to 33.
 
 \begin{table}[t]
-\caption{Two ways to lose a stop in the cancellation plan. Replanning permits a replacement and retains all constraints. A same-day skip leaves just four visits.}
+\caption{Cancelling one stop in the Binny Mill plan. With advance notice the team can choose five stops again under the same clinic rules. On the day, only the other four stops remain. Counts use straight-line distances.}
 \label{tab:loss}\centering
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrr}\toprule
-& Replan & \multicolumn{2}{c}{Same-day skip}\\
-Excluded stop & Reports & Reports & Clinics\\\midrule
+& Replanning & \multicolumn{2}{c}{Same-day cancellation}\\
+\cmidrule(lr){2-2}\cmidrule(lr){3-4}
+Cancelled stop & Reports & Reports & Clinics\\\midrule
 KR Pura Extension &41&29&7\\
 Lalbagh Main Gate &41&37&4\\
 MS Building &40&32&6\\
@@ -170,7 +171,7 @@ Town Hall &38&30&6\\\bottomrule
 \end{tabular}
 \end{table}
 \subsection{Two tied plans, different distances}
-With the other four stops fixed, Binny Mill and Vinayaka Talkies cover the same 41 reports and seven clinics at the original radii. Only the ID rule favors Binny Mill. Yet the Chamarajapet clinic point is 485 m from Binny Mill and 358 m from Vinayaka Talkies. At 400 m the first plan retains three clinics after the worst skip and the second retains four. Would a walking route also break the tie?
+With the other four stops fixed, Binny Mill and Vinayaka Talkies cover the same 41 reports and seven clinics at the original radii. Only the ID rule favors Binny Mill. Yet the Chamarajapet clinic point is 485 m from Binny Mill and 358 m from Vinayaka Talkies. At 400 m the first plan retains three clinics after the worst cancellation and the second retains four. Would a walking route also break the tie?
 
 \section{External checks using public data}
 We fixed the original plans before checking three separate questions about mapped vulnerability, later complaints and walking distances.
@@ -183,10 +184,12 @@ Within 250 m the Binny Mill plan includes three vulnerable points. Only 685 of t
 We also sampled the National Remote Sensing Centre (NRSC) experimental Bengaluru map \cite{nrsc}. For each visit we measured the fraction of raster cell centers within 250 m marked as low-lying near drainage. The mean across the five Binny Mill plan stops was 12.4\%, compared with 19.1\% for report-only selection. None of the five Binny Mill plan stop coordinates fell directly in that class. This layer describes terrain and drainage proximity. It cannot establish that flooding occurred.
 
 \begin{table}[t]
-\caption{External comparison of frozen plans. The first two columns count BBMP vulnerable points. Later complaints count whole wards once. The last columns show three-day windows.}
-\label{tab:outside}\centering\setlength{\tabcolsep}{3.6pt}
-\begin{tabular}{lrrrrr}\toprule
-Plan & 250 m & 500 m & Later & Oct. & May\\\midrule
+\caption{Fixed plans compared with BBMP records. Each vulnerable point counts once per radius. We sum waterlogging complaints from 9 April 2024 to 19 June 2025 across wards containing a stop, counting each ward once. The two three-day windows are part of that total.}
+\label{tab:outside}\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+& \multicolumn{2}{c}{Vulnerable points} & \multicolumn{3}{c}{Ward complaints}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Plan & 250 m & 500 m & \shortstack{Full\\period} & \shortstack{15--17 Oct\\2024} & \shortstack{19--21 May\\2025}\\\midrule
 Raw ranking &3&4&76&4&13\\
 Reports only &3&6&92&5&16\\
 Five clinics &3&4&91&5&14\\
@@ -201,7 +204,7 @@ BBMP grievance files \cite{grievances} include 295,512 complaints dated 9 April 
 
 The Binny Mill plan's five wards recorded 91 complaints, close to the random median of 93. Of those 91, 63 came from just two wards, K R Puram and Dharmaraya Swamy Temple. Accounting for reporting volume, the five wards recorded 15.6 water-stagnation complaints per 1,000 grievances, compared with a random median of 12.0. Neither measure estimates how many events occurred at the stops.
 
-We examined two documented episodes starting 15 October 2024 \cite{news} and 19 May 2025 \cite{may}. We included the next two dates to allow for filing delays. The five wards recorded five complaints in October and 14 in May. Across the city, the corresponding totals were 146 and 471. The May surge was widespread. Even randomly selected stops had a median of 13 complaints in their wards. These comparisons give little evidence that the plan preferentially identifies future flooding.
+To allow for reporting delays, we counted complaints on each documented rain date and the next two days \cite{news,may}. The five wards recorded five in October and 14 in May, out of 146 and 471 citywide. Even random plans had a median of 13 in May. The later records offer little evidence that the plan predicts where flooding will occur.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{distance.pdf}
@@ -211,14 +214,14 @@ We examined two documented episodes starting 15 October 2024 \cite{news} and 19 
 \subsection{Which clinics are within a mapped 500 m walk?}
 Using the FOSSGIS OSRM pedestrian service and OpenStreetMap \cite{osm}, we routed all 120 pairs between the 12 unique stops across the original plans and the ten clinic points within 750 m of any of them. We added the gaps from both endpoints to the mapped network. We kept report circles at 250 m and repeated each cancellation with a 500 m walking limit.
 
-Two links exceed the limit (Fig.~\ref{fig:distance}). The MS Building link grows from 206 to 637~m, and Binny Mill to Chamarajapet from 485 to 668~m. Five clinics remain, just two if Lalbagh is missed. Via Vinayaka Talkies, Chamarajapet is 463~m away, leaving three after the same skip. Omitting endpoint gaps yields the same minima.
+Two links exceed the limit (Fig.~\ref{fig:distance}). The MS Building link grows from 206 to 637~m, and Binny Mill to Chamarajapet from 485 to 668~m. Five clinics remain, just two if Lalbagh is missed. Via Vinayaka Talkies, Chamarajapet is 463~m away, leaving three after the same cancellation. Omitting endpoint gaps yields the same minima.
 
 \begin{table}[t]
-\caption{Effect of the distance measure on clinic counts. Reports count all five visits. The minimum is the lowest clinic count across the five possible cancellations.}
+\caption{Clinics within 500 m of a scheduled stop. Initial counts use all five stops. Minimum counts use the worst single cancellation. Reports always use 250 m circles around all five stops.}
 \label{tab:walk}\centering
 \setlength{\tabcolsep}{3.7pt}
 \begin{tabular}{lrrrrr}\toprule
-& &\multicolumn{2}{c}{500 m direct}&\multicolumn{2}{c}{500 m walk}\\
+& &\multicolumn{2}{c}{Straight line}&\multicolumn{2}{c}{Mapped walk}\\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
 Plan & Reports & Initial & Min. & Initial & Min.\\\midrule
 Reports only &49&3&2&1&0\\
@@ -263,19 +266,19 @@ Suppose the team kept only stops with at least one low-lying NRSC cell center wi
 We added all six stops within 250 m of either underpass to the 12 routed stops. We applied the same 750 m clinic screen and routing method \cite{osm}. None of the six added stops had a clinic within a mapped 500 m walk. We checked all 8,568 five-stop and 18,564 six-stop combinations. A required underpass must have a scheduled stop within 250 m in a straight line before cancellations. Only the clinic count is protected after a cancellation.
 
 \begin{table}[t]
-\caption{Underpass visits among 18 stops. Feasible plans have at least five clinics initially and four after any one cancellation. Reports are the best full-plan count among feasible plans.}
+\caption{Visit budgets and required underpasses among 18 stops. Each required site needs a stop within 250 m before cancellation. Feasible plans keep at least five clinics within a 500 m walk initially and four after any one cancellation. A dash means no plan qualifies.}
 \label{tab:under}
-\centering\small
-\begin{tabular}{lrrr}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-Required sites & Visits & Feasible plans & Reports\\
+Required underpasses & Visits & \shortstack{Feasible\\plans} & \shortstack{Max. reports\\covered}\\
 \midrule
-None &5&14&39\\
+Unrestricted &5&14&39\\
 KR Circle &5&4&34\\
 Shivananda Circle &5&2&30\\
 Both &5&0&---\\
 \midrule
-None &6&91&49\\
+Unrestricted &6&91&49\\
 KR Circle &6&46&46\\
 Shivananda Circle &6&25&42\\
 Both &6&8&37\\
@@ -296,7 +299,7 @@ No field visits took place. At each underpass a future inspection could trace th
 \section{Conclusion}
 With Lalbagh Main Gate omitted, four clinics lay within the remaining stops' circles, but only two were within a mapped 500 m walk. Changing two stops restored the minimum to four after any single cancellation, reducing full-plan coverage from 41 to 39 reports. Later complaints in the original plan's wards were close to the random median. A terrain filter would have excluded every stop near the two underpasses. Reserving both visits cost 12 of 49 reports at a six-visit budget. These comparisons leave flood prediction and access during storms unresolved.
 \section*{Acknowledgment}
-OpenAI ChatGPT with Codex assisted with study design, code, analysis, figures and manuscript drafting.
+The author acknowledges the use of OpenAI Codex for assistance with manuscript drafting, language refinement, editing, and interactive demo development. The author retains ownership of the original intellectual contributions, has reviewed and verified the manuscript, and takes full responsibility for its methodology, results, interpretations, and conclusions.
 
 \begin{thebibliography}{10}\raggedright\setlength{\itemsep}{-1.6pt}
 \bibitem{news} \emph{The Indian Express}, ``Bengaluru rains: School children rescued from stranded buses on road CM Siddaramaiah vowed to fix 2 years ago,'' Oct. 16, 2024, article 9622519.

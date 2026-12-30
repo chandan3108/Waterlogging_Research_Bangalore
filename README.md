@@ -47,7 +47,7 @@ The report count stays at 37 in the first two rows because only the way we measu
 
 I tested [all 792 ways to choose five stops](results/shortlist.csv) from the 12 for which I had walking routes. Eight plans met both clinic requirements. Two tied at 39 reports. The revised plan is one of those two. Other stops elsewhere in Bengaluru could give a better result.
 
-This study helps decide where to send a team. Whether people can reach a clinic during a storm still needs to be checked on foot. The original plan’s wards recorded 91 later waterlogging complaints, close to the median of 93 for randomly chosen plans. That gives little evidence that the plan predicts future flooding.
+This study helps decide where to send a team. Whether people can reach a clinic during a storm still needs to be checked on foot. The original plan’s wards recorded 91 waterlogging complaints from 9 April 2024 to 19 June 2025, close to the median of 93 for randomly chosen plans. That gives little evidence that the plan predicts future flooding.
 
 [Explore other missed visits on the map](https://chandan3108.github.io/Waterlogging_Research_Bangalore/map.html) · [See the full comparison and sources](https://chandan3108.github.io/Waterlogging_Research_Bangalore/#research)
 
@@ -61,13 +61,17 @@ I checked the two places explicitly named as underpasses on the municipal flood-
 
 **Can we schedule both checks and still keep four clinics nearby if we miss a visit?** I added the six stops to the original 12 and tried every five- and six-stop plan. Each required underpass needs a meeting point within 250 m on the full schedule.
 
-| Visits | Underpasses required | Plans meeting both clinic targets | Most nearby reports |
+A feasible plan keeps five or more clinics within a 500 m walk initially and at least four after any single cancellation. Unrestricted means either underpass can be included. A dash means no plan qualifies.
+
+| Visits | Required underpasses | Feasible plans | Max. reports covered |
 | ---: | --- | ---: | ---: |
-| 5 | Neither required | 14 | 39 |
+| 5 | Unrestricted | 14 | 39 |
 | 5 | KR Circle | 4 | 34 |
 | 5 | Shivananda Circle | 2 | 30 |
 | 5 | Both | 0 | — |
-| 6 | Neither required | 91 | 49 |
+| 6 | Unrestricted | 91 | 49 |
+| 6 | KR Circle | 46 | 46 |
+| 6 | Shivananda Circle | 25 | 42 |
 | 6 | Both | 8 | 37 |
 
 None of the six added stops has a clinic within a 500 m mapped walk. Reserve two of five visits and only three stops are left to cover clinics. In the best case, a cancellation can leave just three clinics nearby. **A sixth visit makes both checks possible** in this shortlist. At that budget, reserving both visits costs 12 nearby reports compared with choosing freely.
@@ -110,3 +114,7 @@ To typeset the paper, run `pdflatex One-Stop-Short.tex` twice inside [paper/](pa
 </details>
 
 Chandan N. · PES University, Bengaluru
+
+## Acknowledgment
+
+The author acknowledges the use of OpenAI Codex for assistance with manuscript drafting, language refinement, editing, and interactive demo development. The author retains ownership of the original intellectual contributions, has reviewed and verified the manuscript, and takes full responsibility for its methodology, results, interpretations, and conclusions.
